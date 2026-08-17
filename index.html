@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEET 2027 · Test Performance Tracker</title>
+<style>
+  :root,
+  :root[data-theme="burgundy"]{
+    --bg: #f7f1e6;          --bg-rgb: 247,241,230;
+    --card: #fffaf1;        --card-rgb: 255,250,241;
+    --card2:#fff3de;        --card2-rgb: 255,243,222;
+    --ink: #221a18;
+    --muted:#6b5b57;
+
+    --red: #8b1e2d;         --red-rgb: 139,30,45;
+    --red2:#b12a3a;         --red2-rgb: 177,42,58;
+    --rose:#e7b0b6;
+    --border:#e4d2c7;
+
+    --physics:#8b1e2d;
+    --chem:#7b2330;
+    --botany:#6d1a26;
+    --zoology:#9c3b41;
+
+    --ok:#1f7a4a;           --ok-rgb: 31,122,74;
+    --warn:#a15600;         --warn-rgb: 161,86,0;
+    --danger:#7a1c27;       --danger-rgb: 122,28,39;
+    --shadow-rgb: 30,10,10;
+  }
+
+  :root[data-theme="blue"]{
+    --bg: #eef5fb;          --bg-rgb: 238,245,251;
+    --card: #ffffff;        --card-rgb: 255,255,255;
+    --card2:#e9f3fa;        --card2-rgb: 233,243,250;
+    --ink: #1a2b38;
+    --muted:#587a90;
+
+    --red: #2f6690;         --red-rgb: 47,102,144;
+    --red2:#4a90c2;         --red2-rgb: 74,144,194;
+    --rose:#bcd9ec;
+    --border:#cfe3ef;
+
+    --physics:#2f6690;
+    --chem:#1f5077;
+    --botany:#3a7ca5;
+    --zoology:#6fa8c9;
+
+    --ok:#1f7a4a;           --ok-rgb: 31,122,74;
+    --warn:#a15600;         --warn-rgb: 161,86,0;
+    --danger:#b3261e;       --danger-rgb: 179,38,30;
+    --shadow-rgb: 10,30,45;
+  }
+
+  :root[data-theme="coquette"]{
+    --bg: #fdf0f5;          --bg-rgb: 253,240,245;
+    --card: #fffafc;        --card-rgb: 255,250,252;
+    --card2:#fdeaf1;        --card2-rgb: 253,234,241;
+    --ink: #3a2230;
+    --muted:#8c6478;
+
+    --red: #d6336c;         --red-rgb: 214,51,108;
+    --red2:#e0658c;         --red2-rgb: 224,101,140;
+    --rose:#f6c6d9;
+    --border:#f3d4e2;
+
+    --physics:#d6336c;
+    --chem:#c2185b;
+    --botany:#e0658c;
+    --zoology:#f08fb0;
+
+    --ok:#2f9e6b;           --ok-rgb: 47,158,107;
+    --warn:#c17817;         --warn-rgb: 193,120,23;
+    --danger:#b3264d;       --danger-rgb: 179,38,77;
+    --shadow-rgb: 60,20,40;
+  }
+
+  :root[data-theme="sage"]{
+    --bg: #f2f5ee;          --bg-rgb: 242,245,238;
+    --card: #fbfdf9;        --card-rgb: 251,253,249;
+    --card2:#eaf1e2;        --card2-rgb: 234,241,226;
+    --ink: #2b3327;
+    --muted:#66735d;
+
+    --red: #6b8e5a;         --red-rgb: 107,142,90;
+    --red2:#87a373;         --red2-rgb: 135,163,115;
+    --rose:#c9d9bd;
+    --border:#dde6d3;
+
+    --physics:#6b8e5a;
+    --chem:#587a48;
+    --botany:#7fa06a;
+    --zoology:#9dbf8a;
+
+    --ok:#2f7a4a;           --ok-rgb: 47,122,74;
+    --warn:#a15600;         --warn-rgb: 161,86,0;
+    --danger:#8a3a2a;       --danger-rgb: 138,58,42;
+    --shadow-rgb: 20,30,15;
+  }
+
+  :root{
+    --shadow: 0 14px 40px rgba(var(--shadow-rgb), .10);
+    --shadow2: 0 10px 25px rgba(var(--shadow-rgb), .08);
+    --radius: 16px;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.4;
+    padding: 18px;
+  }
+  .wrap{ max-width: 1100px; margin: 0 auto; }
+
+  h1{ font-size: 26px; margin: 0 0 2px; letter-spacing:.2px; }
+  h2{ font-size: 17px; margin: 0 0 12px; }
+  h3{ font-size: 14px; margin: 0 0 8px; }
+  p{ margin:4px 0; color: var(--muted); font-size: 13.5px; }
+
+  header.top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap: 14px; flex-wrap: wrap;
+    padding-bottom: 14px; margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pill{
+    display:inline-flex; align-items:center; gap:7px;
+    background: rgba(var(--card-rgb),.8);
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding: 5px 12px;
+    font-size:12.5px;
+    color: var(--muted);
+  }
+  .dot{ width:8px; height:8px; border-radius:99px; background: var(--ok); display:inline-block; }
+
+  .theme-switcher{
+    display:inline-flex; gap:6px; align-items:center;
+    padding:5px; border-radius:999px;
+    border:1px solid var(--border);
+    background: rgba(var(--card-rgb),.8);
+    box-shadow: var(--shadow2);
+  }
+  .theme-dot{
+    width:22px; height:22px; border-radius:99px; padding:0; cursor:pointer;
+    border:2px solid rgba(var(--card-rgb),.9);
+    outline: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--sw1) 50%, var(--sw2) 50%);
+    transition: transform .12s ease, outline-color .12s ease;
+  }
+  .theme-dot:hover{ transform: scale(1.12); }
+  .theme-dot.active{ outline: 2px solid var(--red); outline-offset: 1px; }
+
+  .btn{
+    appearance:none; border:1px solid var(--border);
+    background: linear-gradient(180deg, rgba(var(--card2-rgb),.95), rgba(var(--card-rgb),.85));
+    color: var(--ink);
+    padding: 9px 14px; border-radius: 11px;
+    font-size: 13.5px; font-weight:600; cursor:pointer;
+    box-shadow: var(--shadow2);
+    transition: transform .08s ease;
+  }
+  .btn:hover{ transform: translateY(-1px); }
+  .btn:active{ transform: translateY(0); }
+  .btn.primary{
+    background: linear-gradient(180deg, var(--red2), var(--red));
+    border-color: transparent; color: #fff;
+  }
+  .btn.ghost{ background: transparent; box-shadow:none; }
+  .btn.danger{ color: var(--danger); border-color: rgba(var(--danger-rgb),.4); }
+  .btn.small{ padding:6px 10px; font-size:12px; border-radius:9px; }
+
+  .actionbar{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; align-items:center; }
+
+  .card{
+    background: rgba(var(--card-rgb),.9);
+    border:1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow2);
+    padding: 16px 18px;
+  }
+
+  .grid{ display:grid; gap:14px; }
+  .grid.cols-5{ grid-template-columns: repeat(5, 1fr); }
+  .grid.cols-3{ grid-template-columns: repeat(3, 1fr); }
+  .grid.cols-2{ grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 900px){
+    .grid.cols-5{ grid-template-columns: repeat(2, 1fr); }
+    .grid.cols-3{ grid-template-columns: repeat(1, 1fr); }
+    .grid.cols-2{ grid-template-columns: repeat(1, 1fr); }
+  }
+
+  .stat-label{ font-size:11.5px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); font-weight:700; }
+  .stat-value{ font-size:26px; font-weight:800; margin-top:4px; }
+  .stat-sub{ font-size:12px; color:var(--muted); margin-top:4px; }
+  .trend-up{ color: var(--ok); }
+  .trend-down{ color: var(--danger); }
+  .trend-flat{ color: var(--muted); }
+
+  section{ margin-bottom: 22px; }
+
+  table{ width:100%; border-collapse:collapse; font-size:13px; }
+  th,td{ text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+  th{ color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.4px; font-weight:700; }
+  tr:last-child td{ border-bottom:none; }
+  .num{ text-align:right; font-variant-numeric: tabular-nums; }
+
+  .badge{
+    display:inline-block; padding:2px 9px; border-radius:999px;
+    font-size:11px; font-weight:700; color:#fff;
+  }
+  .badge.danger{ background: var(--danger); }
+  .badge.ok{ background: var(--ok); }
+  .badge.warn{ background: var(--warn); }
+  .badge.muted{ background: var(--muted); }
+
+  .chip-row{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .chip{
+    padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:600;
+    border:1px solid var(--border); background: rgba(var(--card2-rgb),.6); cursor:pointer;
+  }
+  .chip.active{ background: var(--red); color:#fff; border-color:transparent; }
+
+  .insight-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .insight-list li{
+    background: rgba(var(--card2-rgb),.6); border:1px solid var(--border);
+    border-radius:10px; padding:10px 12px; font-size:13px; display:flex; gap:8px; align-items:flex-start;
+  }
+  .insight-icon{ font-size:15px; line-height:1.3; }
+
+  .modal-overlay{
+    display:none; position:fixed; inset:0; background: rgba(0,0,0,.4);
+    z-index: 50; align-items:center; justify-content:center; padding:16px;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal{
+    background: var(--card); border-radius: var(--radius); border:1px solid var(--border);
+    box-shadow: var(--shadow); max-width: 640px; width:100%; max-height: 90vh; overflow-y:auto;
+    padding: 22px;
+  }
+  .modal h2{ margin-bottom:14px; }
+  .field-row{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px; }
+  .field{ display:flex; flex-direction:column; gap:4px; }
+  .field label{ font-size:12px; font-weight:700; color:var(--muted); }
+  .field input, .field select{
+    padding:8px 10px; border-radius:9px; border:1px solid var(--border);
+    background: rgba(var(--card2-rgb),.5); font-size:13.5px; color:var(--ink);
+  }
+  .subject-block{
+    border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px;
+    background: rgba(var(--card2-rgb),.4);
+  }
+  .subject-block h4{ margin:0 0 8px; font-size:13.5px; }
+  .subject-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; }
+  .subject-grid .field label{ font-size:10.5px; }
+  .modal-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:14px; }
+
+  svg.chart{ width:100%; height:auto; display:block; }
+  .chart-legend{ display:flex; gap:14px; flex-wrap:wrap; margin-top:8px; font-size:12px; color:var(--muted); }
+  .chart-legend span{ display:inline-flex; align-items:center; gap:5px; }
+  .legend-dot{ width:9px; height:9px; border-radius:99px; display:inline-block; }
+
+  .empty-state{
+    text-align:center; padding:40px 20px; color:var(--muted);
+  }
+  .empty-state .big{ font-size:32px; margin-bottom:8px; }
+
+  footer.note{ text-align:center; font-size:11.5px; color:var(--muted); margin-top:30px; padding-top:14px; border-top:1px solid var(--border); }
+
+  /* ---------- new: scorecard ---------- */
+  .scorecard{
+    background: linear-gradient(135deg, rgba(var(--red-rgb),.94), rgba(var(--red2-rgb),.88));
+    border-radius: var(--radius); padding:20px 22px; color:#fff; box-shadow: var(--shadow);
+    margin-bottom:18px;
+  }
+  .scorecard h2{ color:#fff; margin-bottom:4px; }
+  .scorecard .sub{ font-size:12.5px; opacity:.85; margin-bottom:14px; }
+  .scorecard-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:12px; }
+  @media (max-width:900px){ .scorecard-grid{ grid-template-columns: repeat(2,1fr); } }
+  .scorecard-item{ background: rgba(255,255,255,.13); border-radius:12px; padding:10px 12px; }
+  .scorecard-item .k{ font-size:10.5px; text-transform:uppercase; letter-spacing:.4px; opacity:.8; font-weight:700; }
+  .scorecard-item .v{ font-size:18px; font-weight:800; margin-top:3px; }
+  .scorecard-item .s{ font-size:11px; opacity:.85; margin-top:2px; }
+
+  /* ---------- new: priorities ---------- */
+  .priority-card{
+    border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-bottom:10px;
+    background: rgba(var(--card2-rgb),.55); display:flex; gap:12px; align-items:flex-start;
+  }
+  .priority-num{
+    flex:none; width:26px; height:26px; border-radius:99px; background: var(--red); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px;
+  }
+  .priority-body h4{ font-size:14px; margin-bottom:3px; }
+  .priority-body .stat-sub{ margin-top:2px; }
+  .priority-action{ display:inline-block; margin-top:6px; font-size:12px; font-weight:700; color:var(--red2); }
+
+  /* ---------- new: chapter heatmap ---------- */
+  .heat-grid{ display:grid; grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .heat-cell{
+    border-radius:10px; padding:9px 10px; cursor:pointer; border:1px solid var(--border);
+    font-size:12px; transition: transform .08s ease;
+  }
+  .heat-cell:hover{ transform: translateY(-1px); }
+  .heat-cell .hc-name{ font-weight:700; font-size:11.5px; display:block; margin-bottom:3px; line-height:1.25; }
+  .heat-cell .hc-pct{ font-size:15px; font-weight:800; }
+  .heat-cell .hc-meta{ font-size:10px; opacity:.85; margin-top:2px; }
+  .heat-g{ background: rgba(31,122,74,.16); border-color: rgba(31,122,74,.4); }
+  .heat-y{ background: rgba(161,86,0,.16); border-color: rgba(161,86,0,.4); }
+  .heat-r{ background: rgba(122,28,39,.16); border-color: rgba(122,28,39,.45); }
+  .heat-n{ background: rgba(var(--muted-rgb,120,120,120),.1); }
+
+  /* ---------- new: calibration bars ---------- */
+  .calib-row{ display:flex; align-items:center; gap:10px; margin-bottom:9px; font-size:12.5px; }
+  .calib-label{ width:78px; flex:none; font-weight:700; color:var(--muted); }
+  .calib-bar-track{ flex:1; height:14px; background: var(--border); border-radius:999px; overflow:hidden; }
+  .calib-bar-fill{ height:100%; background: linear-gradient(90deg, var(--red2), var(--red)); }
+  .calib-val{ width:48px; flex:none; text-align:right; font-weight:700; }
+
+  /* ---------- new: subnav / collapsible ---------- */
+  .subnav{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:18px; position:sticky; top:0; z-index:10;
+    background: rgba(var(--bg-rgb),.92); backdrop-filter: blur(4px); padding:8px 0; }
+  .subnav a{ font-size:11.5px; font-weight:700; color:var(--muted); text-decoration:none;
+    padding:5px 10px; border-radius:999px; border:1px solid var(--border); background: rgba(var(--card-rgb),.7); }
+  .subnav a:hover{ color: var(--ink); }
+
+  details.collapsible{ border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px; background: rgba(var(--card2-rgb),.35); }
+  details.collapsible > summary{ cursor:pointer; font-weight:700; font-size:13px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  details.collapsible > summary::-webkit-details-marker{ display:none; }
+  details.collapsible > summary::after{ content:"+"; font-size:16px; color:var(--muted); }
+  details.collapsible[open] > summary::after{ content:"–"; }
+  .qrow, .chrow{ display:grid; gap:6px; align-items:end; border-bottom:1px dashed var(--border); padding:8px 0; }
+  .chrow{ grid-template-columns: 2fr 1fr 1fr auto; }
+  .qrow{ grid-template-columns: 1.3fr 1.6fr 1fr 1fr 1fr .8fr auto; }
+  @media (max-width:760px){ .chrow, .qrow{ grid-template-columns: 1fr; } }
+  .chrow .field label, .qrow .field label{ font-size:9.5px; }
+  .rowremove{ background:none; border:none; color:var(--danger); cursor:pointer; font-size:16px; font-weight:800; padding:4px; }
+  .addrow-btn{ margin-top:6px; }
+
+  .cond-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:10px; }
+  @media (max-width:760px){ .cond-grid{ grid-template-columns: repeat(2,1fr); } }
+
+  .btn:disabled{ opacity:.4; cursor:not-allowed; transform:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>NEET 2027 · Test Performance Tracker</h1>
+      <p>Score engine, negative-marking analysis, rank &amp; percentile trends, gap-to-650 projection</p>
+      <div style="margin-top:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <div class="pill"><span class="dot"></span><span id="saveState">Autosave: ready</span></div>
+        <div class="theme-switcher" role="group" aria-label="Theme picker">
+          <button class="theme-dot" data-theme-pick="burgundy" title="Burgundy Red & Crème" style="--sw1:#8b1e2d; --sw2:#f7f1e6;"></button>
+          <button class="theme-dot" data-theme-pick="blue" title="Light Blue" style="--sw1:#2f6690; --sw2:#eef5fb;"></button>
+          <button class="theme-dot" data-theme-pick="coquette" title="Coquette Pink" style="--sw1:#d6336c; --sw2:#fdf0f5;"></button>
+          <button class="theme-dot" data-theme-pick="sage" title="Sage Green" style="--sw1:#6b8e5a; --sw2:#f2f5ee;"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="actionbar">
+    <button class="btn primary" id="btnAddTest">+ Log new test</button>
+    <button class="btn" id="btnExportJson">Export JSON</button>
+    <button class="btn" id="btnImportJson">Import JSON</button>
+    <input type="file" id="fileImport" accept="application/json" style="display:none;">
+    <span style="flex:1"></span>
+    <button class="btn" id="btnUndo" title="Undo last change">↶ Undo</button>
+    <button class="btn" id="btnRedo" title="Redo">↷ Redo</button>
+  </div>
+
+  <nav class="subnav">
+    <a href="#scorecardSection">Scorecard</a>
+    <a href="#prioritySection">Priorities</a>
+    <a href="#overviewSection">Overview</a>
+    <a href="#heatmapSection">Chapters</a>
+    <a href="#errorSection">Error types</a>
+    <a href="#calibSection">Calibration</a>
+    <a href="#negmarkSection">Negative marking</a>
+    <a href="#timeSection">Time mgmt</a>
+    <a href="#consistencySection">Consistency &amp; PBs</a>
+    <a href="#rankSection">Rank</a>
+    <a href="#logSection">Test log</a>
+  </nav>
+
+  <!-- SCORECARD -->
+  <section id="scorecardSection">
+    <div class="scorecard" id="scorecardCard"></div>
+  </section>
+
+  <!-- NEXT 3 PRIORITIES -->
+  <section id="prioritySection">
+    <h2>Your next 3 priorities</h2>
+    <div class="card" id="priorityCard"></div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section id="overviewSection">
+    <h2>Overview</h2>
+    <div class="grid cols-5" id="overviewGrid"></div>
+    <div class="card" id="scoreChangeCard" style="margin-top:12px;"></div>
+  </section>
+
+  <!-- CATEGORY AVERAGES -->
+  <section id="categorySection">
+    <h2>Average score by test category</h2>
+    <div class="card" id="categoryCard"></div>
+  </section>
+
+  <!-- SCORE TREND -->
+  <section id="chartSection">
+    <h2>Score trend</h2>
+    <div class="card">
+      <div class="chip-row" id="chartToggle"></div>
+      <svg class="chart" id="scoreChart" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="chart-legend" id="chartLegend"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER HEATMAP -->
+  <section id="heatmapSection">
+    <h2>Chapter heatmap</h2>
+    <p class="stat-sub" style="margin-bottom:10px;">Built from the chapter breakdowns you log per test. Color = accuracy, weighted a little by how often a chapter shows up. Tap a chapter for its retention trend over time.</p>
+    <div class="card">
+      <div class="chip-row" id="heatSubjectTabs"></div>
+      <div class="heat-grid" id="heatGrid"></div>
+      <div id="retentionPanel" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <!-- ERROR INTELLIGENCE -->
+  <section id="errorSection">
+    <h2>Question-level error intelligence</h2>
+    <p class="stat-sub" style="margin-bottom:10px;">From the optional question log you fill in per test. Tags each wrong answer so you can see *why* you're losing marks, not just where.</p>
+    <div class="card" id="errorCard"></div>
+  </section>
+
+  <!-- CONFIDENCE CALIBRATION -->
+  <section id="calibSection">
+    <h2>Confidence calibration</h2>
+    <div class="card" id="calibCard"></div>
+  </section>
+
+  <!-- NEGATIVE MARKING ANALYSIS -->
+  <section id="negmarkSection">
+    <h2>Subject-wise negative marking analysis</h2>
+    <div class="card">
+      <div class="chip-row" id="negmarkScope"></div>
+      <div style="overflow-x:auto;">
+        <table id="negmarkTable"></table>
+      </div>
+    </div>
+    <div class="card" id="negSimCard" style="margin-top:12px;"></div>
+  </section>
+
+  <!-- TIME MANAGEMENT -->
+  <section id="timeSection">
+    <h2>Time management</h2>
+    <div class="card" id="timeCard"></div>
+  </section>
+
+  <!-- CONSISTENCY & PERSONAL BESTS -->
+  <section id="consistencySection">
+    <h2>Consistency, volatility &amp; personal bests</h2>
+    <div class="grid cols-2" id="consistencyGrid"></div>
+  </section>
+
+  <!-- RANK & PERCENTILE -->
+  <section id="rankSection">
+    <h2>Rank &amp; percentile tracking</h2>
+    <div class="grid cols-3" id="rankGrid"></div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section id="insightsSection">
+    <h2>Insights</h2>
+    <div class="card">
+      <ul class="insight-list" id="insightsList"></ul>
+    </div>
+  </section>
+
+  <!-- TEST LOG -->
+  <section id="logSection">
+    <h2>Test log</h2>
+    <div class="card">
+      <div class="chip-row" id="logFilter"></div>
+      <div style="overflow-x:auto;">
+        <table id="logTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="note">All data stored locally in this browser only · Export JSON regularly as backup</footer>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2 id="modalTitle">Log a new test</h2>
+    <form id="testForm"></form>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   NEET 2027 Test Performance Tracker — core engine
+   ========================================================= */
+
+const STORAGE_KEY = "neet2027_test_tracker_v1";
+const THEME_KEY = "neet2027_tracker_theme"; // shared with progress tracker
+
+const SUBJECTS = [
+  { key:"physics",   label:"Physics",   color:"var(--physics)", defaultTotal:45 },
+  { key:"chemistry", label:"Chemistry", color:"var(--chem)",    defaultTotal:45 },
+  { key:"botany",    label:"Botany",    color:"var(--botany)",  defaultTotal:45 },
+  { key:"zoology",   label:"Zoology",   color:"var(--zoology)", defaultTotal:45 },
+];
+
+const CATEGORIES = [
+  { key:"ut",    label:"Weekly / Fortnightly Test (UT)",           short:"UT" },
+  { key:"tt",    label:"Term Test (TT)",                            short:"TT" },
+  { key:"pst",   label:"Part Syllabus Test (PST)",                  short:"PST" },
+  { key:"aiats", label:"AIATS (All India Aakash Test Series)",      short:"AIATS" },
+  { key:"cst",   label:"Complete Syllabus Test / Mock Test (CST)",  short:"CST" },
+  { key:"fts",   label:"Final Test Series (FTS)",                   short:"FTS" },
+];
+
+const RANK_TYPES = [
+  { key:"aiats", label:"AIATS Rank (All India)" },
+  { key:"branch", label:"Branch Rank" },
+  { key:"city",  label:"City Rank" },
+];
+
+const TARGET_SCORE = 650;
+
+/* ---------------------------------------------------------
+   Chapter lists — from NEET (UG) 2026 syllabus breakdown
+   (NTA/NMC Public Notice, 08.01.2026). Botany/Zoology split
+   follows the common coaching-institute convention since the
+   official syllabus lists Biology as one combined subject.
+--------------------------------------------------------- */
+const CHAPTERS = {
+  physics: [
+    "Units and Measurement","Motion in a Straight Line","Motion in a Plane","Laws of Motion",
+    "Work, Energy and Power","System of Particles and Rotational Motion","Gravitation",
+    "Mechanical Properties of Solids","Mechanical Properties of Fluids","Thermal Properties of Matter",
+    "Thermodynamics","Kinetic Theory","Oscillations","Waves","Electric Charges and Fields",
+    "Electrostatic Potential and Capacitance","Current Electricity","Moving Charges and Magnetism",
+    "Magnetism and Matter","Electromagnetic Induction","Alternating Current","Electromagnetic Waves",
+    "Ray Optics and Optical Instruments","Wave Optics","Dual Nature of Radiation and Matter",
+    "Atoms","Nuclei","Semiconductor Electronics","Experimental Skills"
+  ],
+  chemistry: [
+    "Some Basic Concepts of Chemistry","Structure of Atom","Chemical Bonding and Molecular Structure",
+    "Thermodynamics (Chemistry)","Solutions","Equilibrium","Redox Reactions","Electrochemistry",
+    "Chemical Kinetics","Classification of Elements and Periodicity in Properties","p-Block Elements",
+    "d- and f-Block Elements","Coordination Compounds","Purification and Characterisation of Organic Compounds",
+    "Some Basic Principles of Organic Chemistry","Hydrocarbons","Haloalkanes and Haloarenes",
+    "Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids",
+    "Organic Compounds Containing Nitrogen","Biomolecules (Chemistry)","Principles Related to Practical Chemistry"
+  ],
+  botany: [
+    "The Living World","Biological Classification","Plant Kingdom","Morphology of Flowering Plants",
+    "Anatomy of Flowering Plants","Cell: The Unit of Life","Biomolecules (Biology)","Cell Cycle and Cell Division",
+    "Photosynthesis in Higher Plants","Respiration in Plants","Plant Growth and Development",
+    "Sexual Reproduction in Flowering Plants","Principles of Inheritance and Variation",
+    "Molecular Basis of Inheritance","Evolution","Microbes in Human Welfare",
+    "Biotechnology: Principles and Processes","Biotechnology and its Applications",
+    "Organisms and Populations","Ecosystem","Biodiversity and Conservation"
+  ],
+  zoology: [
+    "Animal Kingdom","Structural Organisation in Animals","Breathing and Exchange of Gases",
+    "Body Fluids and Circulation","Excretory Products and their Elimination","Locomotion and Movement",
+    "Neural Control and Coordination","Chemical Coordination and Integration","Human Reproduction",
+    "Reproductive Health","Human Health and Disease"
+  ]
+};
+
+const ERROR_TYPES = [
+  "Conceptual error","Calculation error","Formula forgotten","NCERT fact forgotten",
+  "Misread question","Silly mistake","Guessing error","Time-pressure error",
+  "Changed correct answer to wrong","Didn't know / unfamiliar"
+];
+
+const CONFIDENCE_LEVELS = [
+  { key:"100", label:"100% sure" },
+  { key:"75",  label:"~75% sure" },
+  { key:"50",  label:"~50% sure" },
+  { key:"25",  label:"~25% sure" },
+  { key:"guess", label:"Pure guess" }
+];
+
+/* ---------------------------------------------------------
+   Historical NEET marks -> All India Rank anchor dataset
+   Source: NEET 2025 official result trend (~20.8 lakh candidates)
+   Used only to give an approximate, illustrative AIR estimate.
+   This is NOT a live/official predictor.
+--------------------------------------------------------- */
+const NEET_RANK_ANCHORS = [
+  // [score, rank]  (sorted descending by score)
+  [686, 1], [682, 2], [681, 3], [678, 8],
+  [650, 77], [622, 412],
+  [609, 845], [582, 3246],
+  [569, 5603], [549, 12860],
+  [540, 17370], [528, 25541],
+  [525, 27698], [481, 76510],
+  [478, 80336], [435, 146846],
+  [418, 177201], [392, 226032],
+  [388, 233532], [302, 436777],
+  [257, 577330], [172, 937041],
+  [135, 1152192], [69, 1717603],
+  [0, 2080000]
+];
+const NEET_TOTAL_CANDIDATES_REF = 2080000; // ~20.8 lakh, 2025 reference
+
+function estimateAIR(score){
+  if(score >= 686) return 1;
+  if(score <= 0) return NEET_TOTAL_CANDIDATES_REF;
+  // find bracketing anchors
+  for(let i=0;i<NEET_RANK_ANCHORS.length-1;i++){
+    const [sHi, rHi] = NEET_RANK_ANCHORS[i];
+    const [sLo, rLo] = NEET_RANK_ANCHORS[i+1];
+    if(score <= sHi && score >= sLo){
+      if(sHi === sLo) return rHi;
+      // interpolate on log(rank) for smoother curve
+      const t = (score - sLo) / (sHi - sLo);
+      const logR = Math.log(rLo) + t * (Math.log(rHi) - Math.log(rLo));
+      return Math.round(Math.exp(logR));
+    }
+  }
+  return NEET_TOTAL_CANDIDATES_REF;
+}
+function estimatePercentileFromScore(score){
+  const rank = estimateAIR(score);
+  return Math.max(0, (1 - (rank-1)/NEET_TOTAL_CANDIDATES_REF) * 100);
+}
+
+/* ---------------------------------------------------------
+   State
+--------------------------------------------------------- */
+let state = { tests: [], settings: { examsRemaining: null } };
+
+function defaultSubjectEntry(){
+  return { total:45, correct:0, wrong:0, timeMin:null, chapters:[] };
+}
+function blankTest(){
+  return {
+    id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2,7),
+    name: "",
+    date: new Date().toISOString().slice(0,10),
+    category: "ut",
+    subjects: {
+      physics: defaultSubjectEntry(),
+      chemistry: defaultSubjectEntry(),
+      botany: defaultSubjectEntry(),
+      zoology: defaultSubjectEntry(),
+    },
+    ranks: {
+      aiats: { rank:null, outOf:null },
+      branch: { rank:null, outOf:null },
+      city: { rank:null, outOf:null },
+    },
+    questions: [], // optional question-level log: {subject, chapter, result, errorType, confidence, timeSec}
+    notes: ""
+  };
+}
+
+/* Backfill fields on tests saved before an update introduced them,
+   so older data never breaks the newer analytics. */
+const LEGACY_CATEGORY_MAP = { unit:"ut", half_yearly:"pst", grand:"cst", full_syllabus:"cst", city:"aiats" };
+
+function migrateTest(t){
+  if(LEGACY_CATEGORY_MAP[t.category]) t.category = LEGACY_CATEGORY_MAP[t.category];
+  t.subjects = t.subjects || {};
+  SUBJECTS.forEach(s=>{
+    const e = t.subjects[s.key] || defaultSubjectEntry();
+    if(e.timeMin === undefined) e.timeMin = null;
+    if(!Array.isArray(e.chapters)) e.chapters = [];
+    t.subjects[s.key] = e;
+  });
+  if(!Array.isArray(t.questions)) t.questions = [];
+  return t;
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && Array.isArray(parsed.tests)) state = parsed;
+    }
+  }catch(e){ console.error("loadState failed", e); }
+  state.tests = (state.tests||[]).map(migrateTest);
+}
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const el = document.getElementById("saveState");
+    if(el){
+      el.textContent = "Autosave: saved " + new Date().toLocaleTimeString();
+    }
+  }catch(e){ console.error("saveState failed", e); }
+}
+
+/* ---------------------------------------------------------
+   Undo / Redo
+   Call pushHistory() BEFORE any mutation to state (add/edit/
+   delete test, import). Keeps up to 50 snapshots.
+--------------------------------------------------------- */
+let undoStack = [];
+let redoStack = [];
+const HISTORY_LIMIT = 50;
+
+function snapshotState(){
+  return JSON.parse(JSON.stringify(state));
+}
+function pushHistory(){
+  undoStack.push(snapshotState());
+  if(undoStack.length > HISTORY_LIMIT) undoStack.shift();
+  redoStack = [];
+  updateUndoRedoButtons();
+}
+function undo(){
+  if(undoStack.length===0) return;
+  redoStack.push(snapshotState());
+  state = undoStack.pop();
+  saveState(); renderAll(); updateUndoRedoButtons();
+}
+function redo(){
+  if(redoStack.length===0) return;
+  undoStack.push(snapshotState());
+  state = redoStack.pop();
+  saveState(); renderAll(); updateUndoRedoButtons();
+}
+function updateUndoRedoButtons(){
+  const u = document.getElementById("btnUndo");
+  const r = document.getElementById("btnRedo");
+  if(u) u.disabled = undoStack.length===0;
+  if(r) r.disabled = redoStack.length===0;
+}
+
+/* ---------------------------------------------------------
+   Scoring engine
+--------------------------------------------------------- */
+function subjectStats(entry){
+  const total = Number(entry.total)||0;
+  const correct = Number(entry.correct)||0;
+  const wrong = Number(entry.wrong)||0;
+  const attempted = correct + wrong;
+  const unattempted = Math.max(0, total - attempted);
+  const score = correct*4 - wrong*1;
+  const maxScore = total*4;
+  const accuracy = attempted>0 ? (correct/attempted)*100 : null;
+  const attemptRate = total>0 ? (attempted/total)*100 : null;
+  const marksLostToNegative = wrong*1;
+  const negativeImpactPct = maxScore>0 ? (marksLostToNegative/maxScore)*100 : 0;
+  return { total, correct, wrong, attempted, unattempted, score, maxScore, accuracy, attemptRate, marksLostToNegative, negativeImpactPct };
+}
+
+function testTotals(test){
+  let score=0, maxScore=0, correct=0, wrong=0, attempted=0, total=0, marksLost=0;
+  const perSubject = {};
+  SUBJECTS.forEach(s=>{
+    const st = subjectStats(test.subjects[s.key] || defaultSubjectEntry());
+    perSubject[s.key] = st;
+    score += st.score; maxScore += st.maxScore;
+    correct += st.correct; wrong += st.wrong;
+    attempted += st.attempted; total += st.total;
+    marksLost += st.marksLostToNegative;
+  });
+  const accuracy = attempted>0 ? (correct/attempted)*100 : null;
+  const attemptRate = total>0 ? (attempted/total)*100 : null;
+  return { perSubject, score, maxScore, correct, wrong, attempted, total, accuracy, attemptRate, marksLost };
+}
+
+function sortedTests(){
+  return [...state.tests].sort((a,b)=> new Date(a.date) - new Date(b.date));
+}
+function testsByCategory(cat){
+  return sortedTests().filter(t=>t.category===cat);
+}
+
+/* Exponential moving average for prediction (recency-weighted) */
+function predictedScore(){
+  const ts = sortedTests();
+  if(ts.length===0) return null;
+  const recent = ts.slice(-6); // last up to 6 tests
+  const alpha = 0.45;
+  let ema = testTotals(recent[0]).score;
+  for(let i=1;i<recent.length;i++){
+    const s = testTotals(recent[i]).score;
+    ema = alpha*s + (1-alpha)*ema;
+  }
+  return Math.round(ema);
+}
+
+/* Linear regression slope over last N tests -> trend direction */
+function scoreTrend(){
+  const ts = sortedTests();
+  const recent = ts.slice(-6);
+  if(recent.length < 2) return { slope:0, direction:"flat" };
+  const ys = recent.map(t=>testTotals(t).score);
+  const n = ys.length;
+  const xs = ys.map((_,i)=>i);
+  const xMean = xs.reduce((a,b)=>a+b,0)/n;
+  const yMean = ys.reduce((a,b)=>a+b,0)/n;
+  let num=0, den=0;
+  for(let i=0;i<n;i++){ num += (xs[i]-xMean)*(ys[i]-yMean); den += (xs[i]-xMean)**2; }
+  const slope = den===0 ? 0 : num/den;
+  let direction = "flat";
+  if(slope > 1.5) direction = "up";
+  else if(slope < -1.5) direction = "down";
+  return { slope, direction };
+}
+
+function bestScore(){
+  if(state.tests.length===0) return null;
+  return Math.max(...state.tests.map(t=>testTotals(t).score));
+}
+function categoryAverage(cat){
+  const ts = testsByCategory(cat);
+  if(ts.length===0) return null;
+  const sum = ts.reduce((a,t)=>a+testTotals(t).score,0);
+  return sum/ts.length;
+}
+/* =========================================================
+   Chart rendering (lightweight vanilla SVG, no dependencies)
+   ========================================================= */
+function svgEl(tag, attrs){
+  let s = "<"+tag;
+  for(const k in attrs) s += " "+k+'="'+attrs[k]+'"';
+  s += "/>";
+  return s;
+}
+function svgText(x,y,text,attrs){
+  attrs = attrs||{};
+  let s = '<text x="'+x+'" y="'+y+'"';
+  for(const k in attrs) s += " "+k+'="'+attrs[k]+'"';
+  s += '>'+ escapeXml(text) +'</text>';
+  return s;
+}
+function escapeXml(str){
+  return String(str).replace(/[<>&'"]/g, c=>({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&apos;','"':'&quot;'}[c]));
+}
+
+/* series: [{label, colorVar, points:[{x:Date/index label, y:number}]}] */
+function drawLineChart(svgId, series, opts){
+  const svg = document.getElementById(svgId);
+  if(!svg) return;
+  opts = opts || {};
+  const W = 1000, H = 320;
+  const padL = 46, padR = 20, padT = 20, padB = 40;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const allPoints = series.flatMap(s=>s.points);
+  if(allPoints.length === 0){
+    svg.innerHTML = svgText(W/2, H/2, "No data yet — log a test to see trends", {
+      "text-anchor":"middle", fill:"var(--muted)", "font-size":"14"
+    });
+    return;
+  }
+
+  const yVals = allPoints.map(p=>p.y);
+  let yMin = opts.yMin !== undefined ? opts.yMin : Math.min(0, ...yVals);
+  let yMax = opts.yMax !== undefined ? opts.yMax : Math.max(...yVals);
+  if(yMax === yMin) yMax = yMin + 10;
+  const yPad = (yMax-yMin)*0.1;
+  yMax += yPad;
+  const nCols = Math.max(...series.map(s=>s.points.length), 2);
+
+  const xScale = i => padL + (nCols<=1 ? plotW/2 : (i/(nCols-1))*plotW);
+  const yScale = v => padT + plotH - ((v - yMin)/(yMax-yMin))*plotH;
+
+  let out = "";
+
+  // gridlines + y labels
+  const gridLines = 5;
+  for(let i=0;i<=gridLines;i++){
+    const v = yMin + (i/gridLines)*(yMax-yMin);
+    const y = yScale(v);
+    out += svgEl("line", { x1:padL, y1:y.toFixed(1), x2:W-padR, y2:y.toFixed(1), stroke:"var(--border)", "stroke-width":"1" });
+    out += svgText(padL-8, y+4, Math.round(v), { "text-anchor":"end", fill:"var(--muted)", "font-size":"10.5" });
+  }
+
+  // target line (650) if within range
+  if(opts.targetLine !== undefined && opts.targetLine >= yMin && opts.targetLine <= yMax){
+    const ty = yScale(opts.targetLine);
+    out += svgEl("line", { x1:padL, y1:ty.toFixed(1), x2:W-padR, y2:ty.toFixed(1), stroke:"var(--ok)", "stroke-width":"1.6", "stroke-dasharray":"5,4" });
+    out += svgText(W-padR, ty-6, opts.targetLine + " target", { "text-anchor":"end", fill:"var(--ok)", "font-size":"11", "font-weight":"700" });
+  }
+
+  // x labels (from first series with most points)
+  const labelSeries = series.reduce((a,b)=> a.points.length>=b.points.length ? a : b, series[0]);
+  labelSeries.points.forEach((p,i)=>{
+    if(nCols > 10 && i % Math.ceil(nCols/10) !== 0) return;
+    out += svgText(xScale(i), H-14, p.label||"", { "text-anchor":"middle", fill:"var(--muted)", "font-size":"10" });
+  });
+
+  // series lines
+  series.forEach(s=>{
+    if(s.points.length===0) return;
+    let d = "";
+    s.points.forEach((p,i)=>{
+      const x = xScale(i).toFixed(1), y = yScale(p.y).toFixed(1);
+      d += (i===0 ? "M":"L") + x + "," + y + " ";
+    });
+    out += svgEl("path", { d:d.trim(), fill:"none", stroke:s.colorVar, "stroke-width":"2.4", "stroke-linecap":"round", "stroke-linejoin":"round" });
+    s.points.forEach((p,i)=>{
+      out += svgEl("circle", { cx:xScale(i).toFixed(1), cy:yScale(p.y).toFixed(1), r:"3.6", fill:s.colorVar, stroke:"var(--card)", "stroke-width":"1.4" });
+    });
+  });
+
+  svg.innerHTML = out;
+
+  // legend
+  const legendEl = document.getElementById(opts.legendId);
+  if(legendEl){
+    legendEl.innerHTML = series.map(s=>
+      '<span><span class="legend-dot" style="background:'+s.colorVar+'"></span>'+escapeXml(s.label)+'</span>'
+    ).join("");
+  }
+}
+
+/* ---------------------------------------------------------
+   Negative marking analysis (aggregate)
+--------------------------------------------------------- */
+function aggregateSubjectStats(tests){
+  const agg = {};
+  SUBJECTS.forEach(s=>{
+    agg[s.key] = { total:0, correct:0, wrong:0, attempted:0, unattempted:0, score:0, maxScore:0, marksLost:0 };
+  });
+  tests.forEach(t=>{
+    SUBJECTS.forEach(s=>{
+      const st = subjectStats(t.subjects[s.key] || defaultSubjectEntry());
+      const a = agg[s.key];
+      a.total += st.total; a.correct += st.correct; a.wrong += st.wrong;
+      a.attempted += st.attempted; a.unattempted += st.unattempted;
+      a.score += st.score; a.maxScore += st.maxScore; a.marksLost += st.marksLostToNegative;
+    });
+  });
+  SUBJECTS.forEach(s=>{
+    const a = agg[s.key];
+    a.accuracy = a.attempted>0 ? (a.correct/a.attempted)*100 : null;
+    a.attemptRate = a.total>0 ? (a.attempted/a.total)*100 : null;
+    a.negativeImpactPct = a.maxScore>0 ? (a.marksLost/a.maxScore)*100 : 0;
+  });
+  return agg;
+}
+
+/* ---------------------------------------------------------
+   Ideal attempt strategy
+   Given a subject's accuracy on ATTEMPTED questions, figure out
+   whether attempting more (or less) would raise expected score.
+   Expected value per attempted question = accuracy*4 - (1-accuracy)*1
+   If accuracy > 20% (0.2), EV per guess is positive -> attempt more is +EV
+   If accuracy < 20%, EV per guess is negative -> skipping was better
+--------------------------------------------------------- */
+function idealAttemptVerdict(accuracyPct){
+  if(accuracyPct===null) return null;
+  const acc = accuracyPct/100;
+  const ev = acc*4 - (1-acc)*1; // expected marks per attempted question
+  if(ev > 0.3) return { verdict:"attempt-more", ev };
+  if(ev < -0.1) return { verdict:"attempt-less", ev };
+  return { verdict:"balanced", ev };
+}
+/* =========================================================
+   ANALYTICS ENGINE — chapter heatmap, retention, error
+   intelligence, confidence calibration, negative-marking
+   simulator, score-change breakdown, consistency, personal
+   bests, condition breakdown, priorities, scorecard
+   ========================================================= */
+
+/* ---- Chapter heatmap: aggregate chapter rows across tests ---- */
+function chapterHeatmap(subjKey){
+  const ts = sortedTests();
+  const byChapter = {}; // chapter -> { correct, wrong, dates:[{date,accuracy}] }
+  ts.forEach(t=>{
+    const rows = (t.subjects[subjKey] && t.subjects[subjKey].chapters) || [];
+    rows.forEach(r=>{
+      if(!r.chapter) return;
+      if(!byChapter[r.chapter]) byChapter[r.chapter] = { correct:0, wrong:0, series:[] };
+      const b = byChapter[r.chapter];
+      b.correct += r.correct; b.wrong += r.wrong;
+      const attempted = r.correct + r.wrong;
+      if(attempted>0) b.series.push({ date:t.date, accuracy: (r.correct/attempted)*100 });
+    });
+  });
+  const maxFreq = Math.max(1, ...Object.values(byChapter).map(b=>b.series.length));
+  return Object.entries(byChapter).map(([chapter,b])=>{
+    const attempted = b.correct + b.wrong;
+    const accuracy = attempted>0 ? (b.correct/attempted)*100 : null;
+    const freq = b.series.length;
+    // weighted score blends accuracy with how often it's been tested & how recent
+    const weight = 0.6 + 0.4*(freq/maxFreq);
+    return { chapter, accuracy, freq, series: b.series, weight, weighted: accuracy!==null ? accuracy*weight : null };
+  }).sort((a,b)=>{
+    const av = a.accuracy===null ? 999 : a.accuracy, bv = b.accuracy===null ? 999 : b.accuracy;
+    return av-bv;
+  });
+}
+function heatColorClass(accuracy){
+  if(accuracy===null) return "heat-n";
+  if(accuracy>=75) return "heat-g";
+  if(accuracy>=50) return "heat-y";
+  return "heat-r";
+}
+
+/* ---- Retention decay: does accuracy on a chapter trend down over time? ---- */
+function retentionTrend(series){
+  if(!series || series.length<2) return null;
+  const sorted = [...series].sort((a,b)=> new Date(a.date)-new Date(b.date));
+  const peak = Math.max(...sorted.map(p=>p.accuracy));
+  const latest = sorted[sorted.length-1].accuracy;
+  const drop = peak - latest;
+  return { sorted, peak, latest, drop, declining: drop >= 15 };
+}
+
+/* ---- Error-type intelligence ---- */
+function errorTypeAggregates(){
+  const ts = sortedTests();
+  const all = ts.flatMap(t=> (t.questions||[]).map(q=>({...q, date:t.date})));
+  const wrong = all.filter(q=>q.result==="wrong" && q.errorType);
+  const counts = {}; const marksLost = {};
+  ERROR_TYPES.forEach(e=>{ counts[e]=0; marksLost[e]=0; });
+  wrong.forEach(q=>{ counts[q.errorType] = (counts[q.errorType]||0)+1; marksLost[q.errorType] = (marksLost[q.errorType]||0)+1; });
+  const rows = ERROR_TYPES.map(e=>({ type:e, count:counts[e]||0, marksLost:marksLost[e]||0 })).filter(r=>r.count>0)
+    .sort((a,b)=>b.count-a.count);
+
+  // "most improved": compare error frequency in first half vs second half of logged wrong answers (by date)
+  let improved = null;
+  if(wrong.length>=6){
+    const sortedWrong = [...wrong].sort((a,b)=> new Date(a.date)-new Date(b.date));
+    const mid = Math.floor(sortedWrong.length/2);
+    const first = sortedWrong.slice(0,mid), second = sortedWrong.slice(mid);
+    const rate = (arr,type)=> arr.filter(q=>q.errorType===type).length / Math.max(1,arr.length);
+    let best = null, bestDelta = 0;
+    ERROR_TYPES.forEach(e=>{
+      const delta = rate(first,e) - rate(second,e); // positive = got better (less frequent now)
+      if(delta > bestDelta){ bestDelta = delta; best = e; }
+    });
+    if(best) improved = best;
+  }
+  return { totalWrongTagged: wrong.length, rows, improved, hasData: all.length>0 };
+}
+
+/* ---- Confidence calibration ---- */
+function confidenceCalibration(){
+  const ts = sortedTests();
+  const all = ts.flatMap(t=> (t.questions||[]).filter(q=>q.result!=="skipped" && q.confidence));
+  const byLevel = {};
+  CONFIDENCE_LEVELS.forEach(c=> byLevel[c.key] = { correct:0, total:0 });
+  all.forEach(q=>{
+    const b = byLevel[q.confidence];
+    if(!b) return;
+    b.total++; if(q.result==="correct") b.correct++;
+  });
+  const rows = CONFIDENCE_LEVELS.map(c=>{
+    const b = byLevel[c.key];
+    return { ...c, total:b.total, accuracy: b.total>0 ? (b.correct/b.total)*100 : null };
+  });
+  // overconfidence flag: high confidence bucket accuracy noticeably lower than "100%" ought to imply
+  const overconfident = rows.filter(r=>r.total>=3 && (r.key==="100"||r.key==="75") && r.accuracy!==null && r.accuracy < 70);
+  return { rows, total: all.length, overconfident };
+}
+
+/* ---- Negative marking simulator ---- */
+function negativeMarkingSimulator(){
+  const ts = sortedTests();
+  const actualScore = ts.reduce((sum,t)=> sum + testTotals(t).score, 0);
+  const all = ts.flatMap(t=> t.questions||[]);
+  const risky = all.filter(q=> q.result==="wrong" && (q.confidence==="50"||q.confidence==="25"||q.confidence==="guess"));
+  if(risky.length===0) return { hasData: all.length>0, actualScore, potentialScore: actualScore, gain: 0, riskyCount:0 };
+  // removing a risky wrong answer: -1 penalty is undone => +1 to score
+  const potentialScore = actualScore + risky.length;
+  // find the best confidence cutoff using historical accuracy per bucket:
+  // a bucket is "usually harmful" if its accuracy*4 - (1-acc)*1 < 0 i.e accuracy < 20%
+  const calib = confidenceCalibration();
+  let threshold = null;
+  const order = ["guess","25","50","75","100"];
+  for(const key of order){
+    const row = calib.rows.find(r=>r.key===key);
+    if(row && row.total>=3 && row.accuracy!==null){
+      if(row.accuracy < 20) threshold = key; else break;
+    }
+  }
+  return { hasData:true, actualScore, potentialScore, gain: risky.length, riskyCount: risky.length, threshold };
+}
+
+/* ---- Why did my score change? (latest vs previous test, any category) ---- */
+function scoreChangeBreakdown(){
+  const ts = sortedTests();
+  if(ts.length<2) return null;
+  const latest = ts[ts.length-1], prev = ts[ts.length-2];
+  const lt = testTotals(latest), pt = testTotals(prev);
+  const perSubject = SUBJECTS.map(s=>{
+    const l = lt.perSubject[s.key].score, p = pt.perSubject[s.key].score;
+    return { label:s.label, delta: l-p };
+  });
+  const negDelta = -(lt.marksLost - pt.marksLost); // less marks lost = positive contribution
+  const totalDelta = lt.score - pt.score;
+  const driver = [...perSubject].sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))[0];
+  const accDelta = (lt.accuracy||0) - (pt.accuracy||0);
+  const attemptDelta = (lt.attemptRate||0) - (pt.attemptRate||0);
+  let reason;
+  if(driver && Math.abs(driver.delta) >= Math.abs(negDelta)*1.2){
+    reason = "Your score changed primarily because "+driver.label+" accuracy "+(driver.delta>=0?"improved":"dropped")+", not mainly attempt count or negative marking.";
+  } else if(Math.abs(negDelta) > Math.abs(accDelta)*2){
+    reason = "Negative marking was the biggest single factor behind this change.";
+  } else if(Math.abs(attemptDelta) > 10){
+    reason = "This change was driven largely by how many questions you attempted, not accuracy.";
+  } else {
+    reason = "This change came from a mix of accuracy and attempt-rate shifts across subjects.";
+  }
+  return { latest, prev, totalDelta, perSubject, negDelta, reason };
+}
+
+/* ---- Time management ---- */
+function timeManagementStats(){
+  const ts = sortedTests().filter(t=> SUBJECTS.some(s=> t.subjects[s.key].timeMin));
+  if(ts.length===0) return null;
+  const perSubject = SUBJECTS.map(s=>{
+    const withTime = ts.filter(t=>t.subjects[s.key].timeMin);
+    if(withTime.length===0) return { key:s.key, label:s.label, avgTime:null, avgAccuracy:null };
+    const avgTime = withTime.reduce((a,t)=>a+t.subjects[s.key].timeMin,0)/withTime.length;
+    const avgAccuracy = withTime.reduce((a,t)=>{ const st=subjectStats(t.subjects[s.key]); return a+(st.accuracy||0); },0)/withTime.length;
+    const avgUnattempted = withTime.reduce((a,t)=>{ const st=subjectStats(t.subjects[s.key]); return a+st.unattempted; },0)/withTime.length;
+    return { key:s.key, label:s.label, avgTime, avgAccuracy, avgUnattempted };
+  }).filter(r=>r.avgTime!==null);
+  const slowest = [...perSubject].sort((a,b)=>b.avgTime-a.avgTime)[0];
+  return { perSubject, slowest, count: ts.length };
+}
+
+/* ---- Consistency / volatility ---- */
+function consistencyStats(){
+  const ts = sortedTests();
+  if(ts.length<2) return null;
+  const scores = ts.map(t=>testTotals(t).score);
+  const n = scores.length;
+  const mean = scores.reduce((a,b)=>a+b,0)/n;
+  const variance = scores.reduce((a,b)=>a+(b-mean)**2,0)/n;
+  const sd = Math.sqrt(variance);
+  const sorted = [...scores].sort((a,b)=>a-b);
+  const median = n%2 ? sorted[(n-1)/2] : (sorted[n/2-1]+sorted[n/2])/2;
+  const consistencyPct = mean>0 ? Math.max(0, 100 - (sd/mean)*100) : 0;
+  return { mean, median, sd, best: Math.max(...scores), worst: Math.min(...scores), consistencyPct, n };
+}
+
+/* ---- Personal bests ---- */
+function personalBests(){
+  const ts = sortedTests();
+  if(ts.length===0) return null;
+  const overall = Math.max(...ts.map(t=>testTotals(t).score));
+  const perSubject = SUBJECTS.map(s=>({
+    label: s.label,
+    best: Math.max(...ts.map(t=> subjectStats(t.subjects[s.key]).score))
+  }));
+  const bestAccuracy = Math.max(...ts.map(t=>testTotals(t).accuracy||0));
+  const bestAttempt = Math.max(...ts.map(t=>testTotals(t).attemptRate||0));
+  const negRows = ts.map(t=>{ const tot=testTotals(t); return tot.maxScore>0 ? (tot.marksLost/tot.maxScore)*100 : null; }).filter(v=>v!==null);
+  const lowestNeg = negRows.length ? Math.min(...negRows) : null;
+  let bestRank = null;
+  ts.forEach(t=>{ if(t.ranks.aiats && t.ranks.aiats.rank){ if(bestRank===null || t.ranks.aiats.rank < bestRank) bestRank = t.ranks.aiats.rank; } });
+  return { overall, perSubject, bestAccuracy, bestAttempt, lowestNeg, bestRank };
+}
+
+/* ---- Priorities engine: "what should I do next" ---- */
+function nextPriorities(){
+  const items = [];
+  SUBJECTS.forEach(s=>{
+    const heat = chapterHeatmap(s.key);
+    heat.forEach(h=>{
+      if(h.accuracy===null) return;
+      const ret = retentionTrend(h.series);
+      let urgency = (100 - h.accuracy) * (0.5 + 0.5*Math.min(1,h.freq/3));
+      if(ret && ret.declining) urgency += 25;
+      items.push({ subject:s.label, chapter:h.chapter, accuracy:h.accuracy, freq:h.freq, declining: !!(ret&&ret.declining), urgency });
+    });
+  });
+  items.sort((a,b)=>b.urgency-a.urgency);
+  return items.slice(0,3);
+}
+
+/* ---- Scorecard summary ---- */
+function scorecardData(){
+  const ts = sortedTests();
+  if(ts.length===0) return null;
+  const pred = predictedScore();
+  const latest = testTotals(ts[ts.length-1]).score;
+  const current = pred!==null ? pred : latest;
+  const gap = TARGET_SCORE - current;
+  const trend = scoreTrend();
+  const agg = aggregateSubjectStats(ts);
+  const bySubjAcc = SUBJECTS.map(s=>({ label:s.label, acc: agg[s.key].accuracy }));
+  const strongest = [...bySubjAcc].filter(s=>s.acc!==null).sort((a,b)=>b.acc-a.acc)[0];
+  const weakest = [...bySubjAcc].filter(s=>s.acc!==null).sort((a,b)=>a.acc-b.acc)[0];
+  const byNegImpact = [...SUBJECTS].sort((a,b)=>agg[b.key].negativeImpactPct-agg[a.key].negativeImpactPct)[0];
+  const cons = consistencyStats();
+  const pri = nextPriorities();
+  return { current, gap, trend, strongest, weakest, negLeak: byNegImpact ? byNegImpact.label : null,
+    negLeakPct: byNegImpact ? agg[byNegImpact.key].negativeImpactPct : 0,
+    consistency: cons ? cons.consistencyPct : null, nextPriority: pri[0]||null };
+}
+
+/* =========================================================
+   Render: Overview cards
+   ========================================================= */
+function fmtSigned(n){
+  const r = Math.round(n);
+  return (r>0?"+":"") + r;
+}
+function catLabel(key){
+  const c = CATEGORIES.find(c=>c.key===key);
+  return c ? c.label : key;
+}
+function catShort(key){
+  const c = CATEGORIES.find(c=>c.key===key);
+  return c ? c.short : key;
+}
+
+function renderOverview(){
+  const grid = document.getElementById("overviewGrid");
+  const ts = sortedTests();
+
+  if(ts.length===0){
+    grid.innerHTML = '<div class="card" style="grid-column:1/-1;"><div class="empty-state"><div class="big">📊</div>Log your first test to unlock the full dashboard — score trends, negative marking analysis, rank tracking and your gap to 650+.</div></div>';
+    return;
+  }
+
+  const latest = ts[ts.length-1];
+  const latestTotals = testTotals(latest);
+  const pred = predictedScore();
+  const trend = scoreTrend();
+  const best = bestScore();
+  const gap = TARGET_SCORE - (pred !== null ? pred : latestTotals.score);
+
+  const trendClass = trend.direction==="up" ? "trend-up" : trend.direction==="down" ? "trend-down" : "trend-flat";
+  const trendArrow = trend.direction==="up" ? "↗" : trend.direction==="down" ? "↘" : "→";
+  const trendWord = trend.direction==="up" ? "Improving" : trend.direction==="down" ? "Declining" : "Stable";
+
+  let reqAvgHtml = "";
+  const remaining = Number(state.settings.examsRemaining);
+  if(remaining && remaining > 0){
+    const totalNeeded = (TARGET_SCORE - latestTotals.score);
+    const reqPerTest = Math.max(0, Math.round(totalNeeded / remaining) + latestTotals.score);
+    reqAvgHtml = '<div class="stat-sub">Need avg ~'+Math.max(0,Math.round(TARGET_SCORE/1))+' — set below</div>';
+  }
+
+  const cards = [
+    {
+      label: "Latest score",
+      value: latestTotals.score,
+      sub: catShort(latest.category) + " · " + latest.date
+    },
+    {
+      label: "Predicted score",
+      value: pred !== null ? pred : "—",
+      sub: '<span class="'+trendClass+'">'+trendArrow+' '+trendWord+'</span> (recency-weighted)'
+    },
+    {
+      label: "Gap to 650+",
+      value: gap > 0 ? fmtSigned(-gap) : "Reached 🎉",
+      sub: gap > 0 ? "points needed from projected score" : "projected score meets target"
+    },
+    {
+      label: "Best score",
+      value: best,
+      sub: (best/720*100).toFixed(1) + "% of 720"
+    },
+    {
+      label: "Tests logged",
+      value: ts.length,
+      sub: CATEGORIES.map(c=>{
+        const n = testsByCategory(c.key).length;
+        return n>0 ? c.short+": "+n : null;
+      }).filter(Boolean).join(" · ") || "—"
+    }
+  ];
+
+  grid.innerHTML = cards.map(c=>
+    '<div class="card"><div class="stat-label">'+c.label+'</div><div class="stat-value">'+c.value+'</div><div class="stat-sub">'+c.sub+'</div></div>'
+  ).join("");
+}
+
+function renderExamsRemainingControl(){
+  // injected into overview card area as a small inline control
+  let el = document.getElementById("examsRemainingRow");
+  if(!el){
+    el = document.createElement("div");
+    el.id = "examsRemainingRow";
+    el.className = "card";
+    el.style.marginTop = "10px";
+    document.getElementById("overviewSection").appendChild(el);
+  }
+  const val = state.settings.examsRemaining || "";
+  el.innerHTML = '<div class="stat-label" style="margin-bottom:6px;">Planned tests remaining before NEET</div>'+
+    '<div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">'+
+    '<input type="number" min="0" id="examsRemainingInput" value="'+val+'" placeholder="e.g. 20" style="padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:rgba(var(--card2-rgb),.5);width:120px;font-size:13.5px;color:var(--ink);">'+
+    '<span class="stat-sub" id="reqAvgText"></span>'+
+    '</div>';
+  document.getElementById("examsRemainingInput").addEventListener("change",(e)=>{
+    state.settings.examsRemaining = e.target.value ? Number(e.target.value) : null;
+    saveState(); renderOverview(); renderExamsRemainingText();
+  });
+  renderExamsRemainingText();
+}
+function renderExamsRemainingText(){
+  const el = document.getElementById("reqAvgText");
+  if(!el) return;
+  const remaining = Number(state.settings.examsRemaining);
+  const ts = sortedTests();
+  if(!remaining || remaining<=0 || ts.length===0){
+    el.textContent = "Set how many tests are left to see your required average score.";
+    return;
+  }
+  const latest = testTotals(ts[ts.length-1]).score;
+  if(latest >= TARGET_SCORE){
+    el.textContent = "You're already projecting 650+ 🎉 — focus on consistency now.";
+    return;
+  }
+  // simple model: average of remaining tests needed to reach target by final test,
+  // assuming current trajectory carries forward proportionally
+  const gap = TARGET_SCORE - latest;
+  const reqAvg = Math.round(latest + gap/remaining);
+  el.innerHTML = 'You need to average roughly <b>'+reqAvg+'</b> across your next '+remaining+' tests to be on pace for 650+.';
+}
+
+/* =========================================================
+   Render: Category averages
+   ========================================================= */
+function renderCategoryAverages(){
+  const el = document.getElementById("categoryCard");
+  const rows = CATEGORIES.map(c=>{
+    const avg = categoryAverage(c.key);
+    const count = testsByCategory(c.key).length;
+    return { ...c, avg, count };
+  }).filter(r=>r.count>0);
+
+  if(rows.length===0){
+    el.innerHTML = '<div class="empty-state">No tests logged yet</div>';
+    return;
+  }
+  const maxAvg = Math.max(...rows.map(r=>r.avg), 1);
+  el.innerHTML = rows.map(r=>{
+    const pct = Math.max(4, (r.avg/720)*100);
+    return '<div style="margin-bottom:12px;">'+
+      '<div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">'+
+        '<span><b>'+r.label+'</b> <span class="stat-sub">('+r.count+' test'+(r.count>1?'s':'')+')</span></span>'+
+        '<span><b>'+r.avg.toFixed(1)+'</b> / 720</span>'+
+      '</div>'+
+      '<div style="height:9px; background: var(--border); border-radius:999px; overflow:hidden;">'+
+        '<div style="height:100%; width:'+pct.toFixed(1)+'%; background: linear-gradient(90deg, var(--red2), var(--red));"></div>'+
+      '</div>'+
+    '</div>';
+  }).join("");
+}
+/* =========================================================
+   Render: Score trend chart
+   ========================================================= */
+let chartMode = "overall"; // 'overall' | 'physics' | 'chemistry' | 'botany' | 'zoology'
+
+function renderChartToggle(){
+  const el = document.getElementById("chartToggle");
+  const modes = [{key:"overall", label:"Overall"}, ...SUBJECTS.map(s=>({key:s.key,label:s.label}))];
+  el.innerHTML = modes.map(m=>
+    '<button type="button" class="chip '+(chartMode===m.key?'active':'')+'" data-chart-mode="'+m.key+'">'+m.label+'</button>'
+  ).join("");
+  el.querySelectorAll("[data-chart-mode]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{ chartMode = btn.dataset.chartMode; renderChartToggle(); renderScoreChart(); });
+  });
+}
+
+function renderScoreChart(){
+  const ts = sortedTests();
+  if(ts.length===0){ drawLineChart("scoreChart", [], { legendId:"chartLegend" }); return; }
+
+  if(chartMode === "overall"){
+    // one line per category present, x-axis = chronological test index within that category
+    const series = CATEGORIES.map(c=>{
+      const catTests = testsByCategory(c.key);
+      return {
+        label: c.label,
+        colorVar: categoryColor(c.key),
+        points: catTests.map(t=>({ y: testTotals(t).score, label: t.date.slice(5) }))
+      };
+    }).filter(s=>s.points.length>0);
+    // also an "all tests combined" line in ink color for overall trajectory
+    const allSeries = {
+      label: "All tests",
+      colorVar: "var(--ink)",
+      points: ts.map(t=>({ y: testTotals(t).score, label: t.date.slice(5) }))
+    };
+    drawLineChart("scoreChart", [allSeries, ...series], { legendId:"chartLegend", yMin:0, yMax:720, targetLine: TARGET_SCORE });
+  } else {
+    const series = [{
+      label: SUBJECTS.find(s=>s.key===chartMode).label,
+      colorVar: "var(--"+chartMode+")",
+      points: ts.map(t=>({ y: subjectStats(t.subjects[chartMode]).score, label: t.date.slice(5) }))
+    }];
+    drawLineChart("scoreChart", series, { legendId:"chartLegend", yMin:-45, yMax:180 });
+  }
+}
+
+function categoryColor(key){
+  const palette = {
+    ut: "var(--muted)",
+    tt: "var(--ok)",
+    pst: "var(--warn)",
+    aiats: "var(--red)",
+    cst: "var(--red2)",
+    fts: "var(--botany)"
+  };
+  return palette[key] || "var(--ink)";
+}
+
+/* =========================================================
+   Render: Negative marking analysis table
+   ========================================================= */
+let negmarkScope = "all"; // 'all' | 'latest'
+
+function renderNegmarkScope(){
+  const el = document.getElementById("negmarkScope");
+  const opts = [{key:"all", label:"All tests"}, {key:"latest", label:"Latest test only"}];
+  el.innerHTML = opts.map(o=>
+    '<button type="button" class="chip '+(negmarkScope===o.key?'active':'')+'" data-negmark-scope="'+o.key+'">'+o.label+'</button>'
+  ).join("");
+  el.querySelectorAll("[data-negmark-scope]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{ negmarkScope = btn.dataset.negmarkScope; renderNegmarkScope(); renderNegmarkTable(); });
+  });
+}
+
+function renderNegmarkTable(){
+  const table = document.getElementById("negmarkTable");
+  const ts = sortedTests();
+  if(ts.length===0){ table.innerHTML = ""; return; }
+
+  const scopeTests = negmarkScope==="latest" ? [ts[ts.length-1]] : ts;
+  const agg = aggregateSubjectStats(scopeTests);
+
+  let html = "<thead><tr><th>Subject</th><th class='num'>Attempted</th><th class='num'>Correct</th>"+
+    "<th class='num'>Wrong</th><th class='num'>Unattempted</th><th class='num'>Accuracy</th>"+
+    "<th class='num'>Marks lost (−1s)</th><th class='num'>Net score</th><th>Status</th></tr></thead><tbody>";
+
+  SUBJECTS.forEach(s=>{
+    const a = agg[s.key];
+    const accTxt = a.accuracy!==null ? a.accuracy.toFixed(1)+"%" : "—";
+    let badge = '<span class="badge ok">Healthy</span>';
+    if(a.negativeImpactPct >= 15) badge = '<span class="badge danger">Danger zone</span>';
+    else if(a.negativeImpactPct >= 8) badge = '<span class="badge warn">Watch</span>';
+    html += "<tr>"+
+      "<td><b>"+s.label+"</b></td>"+
+      "<td class='num'>"+a.attempted+" / "+a.total+"</td>"+
+      "<td class='num'>"+a.correct+"</td>"+
+      "<td class='num'>"+a.wrong+"</td>"+
+      "<td class='num'>"+a.unattempted+"</td>"+
+      "<td class='num'>"+accTxt+"</td>"+
+      "<td class='num'>-"+a.marksLost+" ("+a.negativeImpactPct.toFixed(1)+"%)</td>"+
+      "<td class='num'><b>"+a.score+"</b></td>"+
+      "<td>"+badge+"</td>"+
+    "</tr>";
+  });
+  html += "</tbody>";
+  table.innerHTML = html;
+}
+
+/* =========================================================
+   Render: Rank & percentile tracking
+   ========================================================= */
+function renderRankSection(){
+  const grid = document.getElementById("rankGrid");
+  const ts = sortedTests();
+
+  const blocks = RANK_TYPES.map(rt=>{
+    const entries = ts.filter(t=> t.ranks[rt.key] && t.ranks[rt.key].rank);
+    if(entries.length===0){
+      return '<div class="card"><h3>'+rt.label+'</h3><div class="empty-state" style="padding:20px 8px;">No rank logged yet</div></div>';
+    }
+    const latest = entries[entries.length-1];
+    const latestRank = latest.ranks[rt.key];
+    const pct = latestRank.outOf ? ((latestRank.outOf - latestRank.rank)/latestRank.outOf*100) : null;
+
+    // trend: compare latest vs previous entry (lower rank number = better)
+    let trendHtml = "";
+    if(entries.length>=2){
+      const prev = entries[entries.length-2].ranks[rt.key];
+      const diff = prev.rank - latestRank.rank; // positive = improved (rank went down/lower)
+      if(diff>0) trendHtml = '<span class="trend-up">↗ improved by '+diff+'</span>';
+      else if(diff<0) trendHtml = '<span class="trend-down">↘ dropped by '+Math.abs(diff)+'</span>';
+      else trendHtml = '<span class="trend-flat">→ unchanged</span>';
+    }
+
+    const miniId = "rankmini_"+rt.key;
+    setTimeout(()=>{
+      drawLineChart(miniId, [{
+        label: rt.label, colorVar: "var(--red)",
+        points: entries.map(t=>({ y: t.ranks[rt.key].rank, label: t.date.slice(5) }))
+      }], { yMin: 1, yMax: Math.max(...entries.map(t=>t.ranks[rt.key].rank))*1.15 });
+    },0);
+
+    return '<div class="card">'+
+      '<h3>'+rt.label+'</h3>'+
+      '<div class="stat-value" style="font-size:22px;">#'+latestRank.rank.toLocaleString()+(latestRank.outOf?' / '+latestRank.outOf.toLocaleString():'')+'</div>'+
+      '<div class="stat-sub">'+(pct!==null ? pct.toFixed(2)+" percentile · " : "")+trendHtml+'</div>'+
+      '<svg class="chart" id="'+miniId+'" viewBox="0 0 1000 180" style="margin-top:8px;"></svg>'+
+    '</div>';
+  });
+
+  // Historical AIR estimate card based on latest test score
+  let estimateCard = "";
+  if(ts.length>0){
+    const latestScore = testTotals(ts[ts.length-1]).score;
+    const air = estimateAIR(latestScore);
+    const pct = estimatePercentileFromScore(latestScore);
+    estimateCard = '<div class="card">'+
+      '<h3>Estimated AIR (historical model)</h3>'+
+      '<div class="stat-value" style="font-size:22px;">~#'+air.toLocaleString()+'</div>'+
+      '<div class="stat-sub">≈ '+pct.toFixed(2)+' percentile · based on your latest score of '+latestScore+'</div>'+
+      '<div class="stat-sub" style="margin-top:8px; font-size:11px;">Modeled from NEET 2025 official score-vs-rank trends (~20.8 lakh candidates). This is an illustrative estimate, not a guarantee — actual rank depends on that year\'s paper difficulty and candidate pool.</div>'+
+    '</div>';
+  }
+
+  grid.innerHTML = estimateCard + blocks.join("");
+}
+
+/* =========================================================
+   Render: Scorecard
+   ========================================================= */
+function renderScorecard(){
+  const el = document.getElementById("scorecardCard");
+  const d = scorecardData();
+  if(!d){
+    el.innerHTML = '<h2>NEET 2027 performance scorecard</h2><div class="sub">Log your first test to see your scorecard here.</div>';
+    return;
+  }
+  const trendWord = d.trend.direction==="up"?"↑ Improving":d.trend.direction==="down"?"↓ Declining":"→ Stable";
+  el.innerHTML =
+    '<h2>NEET 2027 performance scorecard</h2>'+
+    '<div class="sub">Based only on your logged test history — a performance estimate, not a rank or admission prediction.</div>'+
+    '<div class="scorecard-grid">'+
+      '<div class="scorecard-item"><div class="k">Current est. performance</div><div class="v">'+Math.round(d.current)+'</div><div class="s">Target 650 · Gap '+(d.gap>0?fmtSigned(-d.gap):"met 🎉")+'</div></div>'+
+      '<div class="scorecard-item"><div class="k">Strength</div><div class="v">'+(d.strongest?d.strongest.label:"—")+'</div><div class="s">'+(d.strongest?d.strongest.acc.toFixed(1)+"% accuracy":"")+'</div></div>'+
+      '<div class="scorecard-item"><div class="k">Biggest opportunity</div><div class="v">'+(d.weakest?d.weakest.label:"—")+'</div><div class="s">'+(d.weakest?d.weakest.acc.toFixed(1)+"% accuracy":"")+'</div></div>'+
+      '<div class="scorecard-item"><div class="k">Main score leak</div><div class="v">'+(d.negLeak||"—")+'</div><div class="s">'+(d.negLeak?d.negLeakPct.toFixed(1)+"% lost to negative marking":"")+'</div></div>'+
+      '<div class="scorecard-item"><div class="k">Trend</div><div class="v">'+trendWord+'</div><div class="s">last few tests</div></div>'+
+      '<div class="scorecard-item"><div class="k">Consistency</div><div class="v">'+(d.consistency!==null?d.consistency.toFixed(0)+"%":"—")+'</div><div class="s">score-to-score stability</div></div>'+
+      '<div class="scorecard-item"><div class="k">Next priority</div><div class="v" style="font-size:13px;">'+(d.nextPriority?d.nextPriority.subject+" · "+d.nextPriority.chapter:"—")+'</div><div class="s">'+(d.nextPriority?d.nextPriority.accuracy.toFixed(0)+"% accuracy":"log chapters to unlock")+'</div></div>'+
+      '<div class="scorecard-item"><div class="k">Projected range</div><div class="v" style="font-size:15px;">'+Math.max(0,Math.round(d.current-15))+'–'+Math.min(720,Math.round(d.current+15))+'</div><div class="s">based on recent volatility</div></div>'+
+    '</div>';
+}
+
+/* =========================================================
+   Render: Next 3 priorities
+   ========================================================= */
+function renderPriorities(){
+  const el = document.getElementById("priorityCard");
+  const items = nextPriorities();
+  if(items.length===0){
+    el.innerHTML = '<div class="empty-state">Log chapter breakdowns in a few tests (Log new test → Chapter breakdown) to unlock personalized priorities here.</div>';
+    return;
+  }
+  el.innerHTML = items.map((it,i)=>{
+    const action = it.declining ? "Retention is slipping — revise within the next few days" :
+      it.accuracy < 50 ? "Revise the concept, then redo ~20–30 PYQs" :
+      "Redo incorrect questions and tighten up the weak spots";
+    return '<div class="priority-card">'+
+      '<div class="priority-num">'+(i+1)+'</div>'+
+      '<div class="priority-body">'+
+        '<h4>'+it.subject+' — '+it.chapter+'</h4>'+
+        '<div class="stat-sub">Accuracy: '+it.accuracy.toFixed(0)+'% · logged '+it.freq+' time'+(it.freq>1?'s':'')+(it.declining?' · <span class="trend-down">retention declining</span>':'')+'</div>'+
+        '<div class="priority-action">→ '+action+'</div>'+
+      '</div>'+
+    '</div>';
+  }).join("");
+}
+
+/* =========================================================
+   Render: Score change breakdown
+   ========================================================= */
+function renderScoreChangeCard(){
+  const el = document.getElementById("scoreChangeCard");
+  const d = scoreChangeBreakdown();
+  if(!d){ el.innerHTML = ""; return; }
+  el.innerHTML =
+    '<div class="stat-label" style="margin-bottom:6px;">Why did my score change? ('+d.prev.date+' → '+d.latest.date+')</div>'+
+    '<div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px;">'+
+      '<span class="stat-value" style="font-size:20px;">'+testTotals(d.prev).score+' → '+testTotals(d.latest).score+'</span>'+
+      '<span class="'+(d.totalDelta>=0?'trend-up':'trend-down')+'" style="font-weight:800;">('+fmtSigned(d.totalDelta)+')</span>'+
+    '</div>'+
+    '<div style="display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; margin-bottom:8px;">'+
+      d.perSubject.map(s=>'<span>'+s.label+' <b class="'+(s.delta>=0?'trend-up':'trend-down')+'">'+fmtSigned(s.delta)+'</b></span>').join("")+
+      '<span>Negative marking <b class="'+(d.negDelta>=0?'trend-up':'trend-down')+'">'+fmtSigned(d.negDelta)+'</b></span>'+
+    '</div>'+
+    '<div class="stat-sub">'+d.reason+'</div>';
+}
+
+/* =========================================================
+   Render: Chapter heatmap + retention
+   ========================================================= */
+let heatSubject = "physics";
+function renderHeatSubjectTabs(){
+  const el = document.getElementById("heatSubjectTabs");
+  el.innerHTML = SUBJECTS.map(s=>
+    '<button type="button" class="chip '+(heatSubject===s.key?'active':'')+'" data-heat-subj="'+s.key+'">'+s.label+'</button>'
+  ).join("");
+  el.querySelectorAll("[data-heat-subj]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{ heatSubject = btn.dataset.heatSubj; renderHeatSubjectTabs(); renderHeatGrid(); });
+  });
+}
+function renderHeatGrid(){
+  const grid = document.getElementById("heatGrid");
+  const panel = document.getElementById("retentionPanel");
+  panel.innerHTML = "";
+  const heat = chapterHeatmap(heatSubject);
+  if(heat.length===0){
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No chapter breakdowns logged for this subject yet. Add them from "Log new test → Chapter breakdown".</div>';
+    return;
+  }
+  grid.innerHTML = heat.map(h=>{
+    const cls = heatColorClass(h.accuracy);
+    return '<div class="heat-cell '+cls+'" data-heat-chapter="'+escapeXml(h.chapter)+'">'+
+      '<span class="hc-name">'+escapeXml(h.chapter)+'</span>'+
+      '<span class="hc-pct">'+(h.accuracy!==null?h.accuracy.toFixed(0)+"%":"—")+'</span>'+
+      '<span class="hc-meta">logged '+h.freq+'×</span>'+
+    '</div>';
+  }).join("");
+  grid.querySelectorAll("[data-heat-chapter]").forEach(cell=>{
+    cell.addEventListener("click", ()=> renderRetentionPanel(cell.dataset.heatChapter, heat));
+  });
+}
+function renderRetentionPanel(chapterName, heat){
+  const panel = document.getElementById("retentionPanel");
+  const h = heat.find(x=>x.chapter===chapterName);
+  if(!h){ panel.innerHTML=""; return; }
+  const ret = retentionTrend(h.series);
+  let body = '<div class="stat-label" style="margin-bottom:6px;">'+escapeXml(chapterName)+' — retention over time</div>';
+  if(!ret){
+    body += '<div class="stat-sub">Log this chapter in at least 2 tests to see a retention trend.</div>';
+  } else {
+    body += '<div class="stat-sub" style="margin-bottom:8px;">'+
+      ret.sorted.map(p=>p.date+": "+p.accuracy.toFixed(0)+"%").join("  ·  ")+
+    '</div>';
+    if(ret.declining){
+      body += '<ul class="insight-list"><li><span class="insight-icon">⚠️</span><span>Accuracy has dropped '+ret.drop.toFixed(0)+' points from its peak ('+ret.peak.toFixed(0)+'% → '+ret.latest.toFixed(0)+'%). Recommended revision: within the next 2–3 days.</span></li></ul>';
+    } else {
+      body += '<ul class="insight-list"><li><span class="insight-icon">✅</span><span>No significant retention drop detected for this chapter yet.</span></li></ul>';
+    }
+  }
+  panel.innerHTML = body;
+}
+
+/* =========================================================
+   Render: Error intelligence
+   ========================================================= */
+function renderErrorCard(){
+  const el = document.getElementById("errorCard");
+  const d = errorTypeAggregates();
+  if(!d.hasData){
+    el.innerHTML = '<div class="empty-state">No question-level logs yet. Add a few from "Log new test → Question-level log" to unlock this.</div>';
+    return;
+  }
+  if(d.rows.length===0){
+    el.innerHTML = '<div class="empty-state">You\'ve logged questions but haven\'t tagged error types on wrong answers yet.</div>';
+    return;
+  }
+  const top = d.rows[0];
+  let html = '<ul class="insight-list" style="margin-bottom:12px;">'+
+    '<li><span class="insight-icon">🎯</span><span>Your biggest recurring problem: <b>'+top.type+'</b> ('+top.count+' question'+(top.count>1?'s':'')+')</span></li>';
+  const byLoss = [...d.rows].sort((a,b)=>b.marksLost-a.marksLost)[0];
+  html += '<li><span class="insight-icon">💸</span><span>Most expensive error type: <b>'+byLoss.type+'</b> — '+byLoss.marksLost+' mark'+(byLoss.marksLost>1?'s':'')+' lost</span></li>';
+  if(d.improved){
+    html += '<li><span class="insight-icon">📈</span><span>Most improved: <b>'+d.improved+'</b> (showing up less often in your recent logs)</span></li>';
+  }
+  html += '</ul>';
+  html += '<table><thead><tr><th>Error type</th><th class="num">Count</th><th class="num">Marks lost</th></tr></thead><tbody>'+
+    d.rows.map(r=>'<tr><td>'+r.type+'</td><td class="num">'+r.count+'</td><td class="num">-'+r.marksLost+'</td></tr>').join("")+
+  '</tbody></table>';
+  el.innerHTML = html;
+}
+
+/* =========================================================
+   Render: Confidence calibration
+   ========================================================= */
+function renderCalibCard(){
+  const el = document.getElementById("calibCard");
+  const d = confidenceCalibration();
+  if(d.total===0){
+    el.innerHTML = '<div class="empty-state">No confidence ratings logged yet. Add them per question in the question-level log.</div>';
+    return;
+  }
+  let html = d.rows.filter(r=>r.total>0).map(r=>{
+    const pct = r.accuracy===null?0:r.accuracy;
+    return '<div class="calib-row"><span class="calib-label">'+r.label+'</span>'+
+      '<div class="calib-bar-track"><div class="calib-bar-fill" style="width:'+pct.toFixed(0)+'%;"></div></div>'+
+      '<span class="calib-val">'+pct.toFixed(0)+'%</span></div>';
+  }).join("");
+  if(d.overconfident.length>0){
+    html += '<ul class="insight-list" style="margin-top:10px;"><li><span class="insight-icon">⚠️</span><span>You are overconfident when marking "'+d.overconfident.map(r=>r.label).join(", ")+'" — actual accuracy is well below what that confidence level implies.</span></li></ul>';
+  }
+  el.innerHTML = html;
+}
+
+/* =========================================================
+   Render: Negative marking simulator
+   ========================================================= */
+function renderNegSimCard(){
+  const el = document.getElementById("negSimCard");
+  const d = negativeMarkingSimulator();
+  if(!d.hasData){
+    el.innerHTML = '<div class="stat-sub">Log confidence levels in the question-level log to unlock a negative-marking simulator here.</div>';
+    return;
+  }
+  if(d.riskyCount===0){
+    el.innerHTML = '<div class="stat-sub">No low-confidence wrong answers logged yet — nothing to simulate.</div>';
+    return;
+  }
+  el.innerHTML = '<div class="stat-label" style="margin-bottom:8px;">What if you\'d skipped your riskiest guesses?</div>'+
+    '<div style="display:flex; gap:18px; flex-wrap:wrap; margin-bottom:8px;">'+
+      '<div><div class="stat-sub">Actual (logged tests)</div><div class="stat-value" style="font-size:20px;">'+d.actualScore+'</div></div>'+
+      '<div><div class="stat-sub">Without risky guesses</div><div class="stat-value" style="font-size:20px;">'+d.potentialScore+'</div></div>'+
+      '<div><div class="stat-sub">Potential gain</div><div class="stat-value trend-up" style="font-size:20px;">+'+d.gain+'</div></div>'+
+    '</div>'+
+    '<div class="stat-sub">Based on your own history, attempting questions at '+(d.threshold?('~'+CONFIDENCE_LEVELS.find(c=>c.key===d.threshold).label.toLowerCase()+' confidence or below'):'50% confidence or below')+' has usually cost you marks. Not "never guess" — just be more selective below that line.</div>';
+}
+
+/* =========================================================
+   Render: Time management
+   ========================================================= */
+function renderTimeCard(){
+  const el = document.getElementById("timeCard");
+  const d = timeManagementStats();
+  if(!d){
+    el.innerHTML = '<div class="empty-state">No time-spent data logged yet. Add minutes per subject in "Log new test" to unlock this.</div>';
+    return;
+  }
+  let html = '<table><thead><tr><th>Subject</th><th class="num">Avg time (min)</th><th class="num">Avg accuracy</th><th class="num">Avg unattempted</th></tr></thead><tbody>'+
+    d.perSubject.map(r=>'<tr><td>'+r.label+'</td><td class="num">'+r.avgTime.toFixed(0)+'</td><td class="num">'+(r.avgAccuracy?r.avgAccuracy.toFixed(1)+"%":"—")+'</td><td class="num">'+r.avgUnattempted.toFixed(1)+'</td></tr>').join("")+
+  '</tbody></table>';
+  if(d.slowest && d.slowest.avgUnattempted > 3){
+    html += '<ul class="insight-list" style="margin-top:10px;"><li><span class="insight-icon">⏱️</span><span>You are averaging '+d.slowest.avgUnattempted.toFixed(0)+' unattempted questions in '+d.slowest.label+', likely due to time pressure — it takes you the most time on average ('+d.slowest.avgTime.toFixed(0)+' min).</span></li></ul>';
+  }
+  el.innerHTML = html;
+}
+
+/* =========================================================
+   Render: Consistency & personal bests
+   ========================================================= */
+function renderConsistencyGrid(){
+  const grid = document.getElementById("consistencyGrid");
+  const cons = consistencyStats();
+  const pb = personalBests();
+  if(!cons && !pb){
+    grid.innerHTML = '<div class="card" style="grid-column:1/-1;"><div class="empty-state">Log at least 2 tests to see consistency &amp; personal bests.</div></div>';
+    return;
+  }
+  let consHtml = '<div class="card"><h3>Score consistency</h3>';
+  if(cons){
+    consHtml += '<div class="grid cols-2" style="margin-top:8px;">'+
+      '<div><div class="stat-label">Average</div><div class="stat-value" style="font-size:18px;">'+cons.mean.toFixed(0)+'</div></div>'+
+      '<div><div class="stat-label">Median</div><div class="stat-value" style="font-size:18px;">'+cons.median.toFixed(0)+'</div></div>'+
+      '<div><div class="stat-label">Best</div><div class="stat-value" style="font-size:18px;">'+cons.best+'</div></div>'+
+      '<div><div class="stat-label">Worst</div><div class="stat-value" style="font-size:18px;">'+cons.worst+'</div></div>'+
+    '</div>'+
+    '<div class="stat-sub" style="margin-top:8px;">Consistency: <b>'+cons.consistencyPct.toFixed(0)+'%</b> — '+(cons.consistencyPct>=80?"scores are tightly clustered, a reliable signal of true skill level.":cons.consistencyPct>=60?"moderate swings between tests — worth investigating what varies.":"scores are quite volatile — look at conditions below for possible causes.")+'</div>';
+  } else {
+    consHtml += '<div class="empty-state">Need at least 2 tests.</div>';
+  }
+  consHtml += '</div>';
+
+  let pbHtml = '<div class="card"><h3>Personal bests</h3>';
+  if(pb){
+    pbHtml += '<div class="grid cols-2" style="margin-top:8px;">'+
+      '<div><div class="stat-label">Overall PB</div><div class="stat-value" style="font-size:18px;">🏆 '+pb.overall+'</div></div>'+
+      pb.perSubject.map(s=>'<div><div class="stat-label">'+s.label+' PB</div><div class="stat-value" style="font-size:18px;">'+s.best+'</div></div>').join("")+
+      '<div><div class="stat-label">Best accuracy</div><div class="stat-value" style="font-size:18px;">'+pb.bestAccuracy.toFixed(1)+'%</div></div>'+
+      '<div><div class="stat-label">Best attempt rate</div><div class="stat-value" style="font-size:18px;">'+pb.bestAttempt.toFixed(1)+'%</div></div>'+
+      (pb.lowestNeg!==null?'<div><div class="stat-label">Lowest negative-mark %</div><div class="stat-value" style="font-size:18px;">'+pb.lowestNeg.toFixed(1)+'%</div></div>':'')+
+      (pb.bestRank!==null?'<div><div class="stat-label">Best AIATS rank</div><div class="stat-value" style="font-size:18px;">#'+pb.bestRank.toLocaleString()+'</div></div>':'')+
+    '</div>';
+  } else {
+    pbHtml += '<div class="empty-state">Log a test to start tracking personal bests.</div>';
+  }
+  pbHtml += '</div>';
+
+  grid.innerHTML = consHtml + pbHtml;
+}
+
+/* =========================================================
+   Render: Insights
+   ========================================================= */
+function renderInsights(){
+  const el = document.getElementById("insightsList");
+  const ts = sortedTests();
+  if(ts.length===0){ el.innerHTML = '<li><span class="insight-icon">💡</span>Log a few tests to start seeing personalized insights here.</li>'; return; }
+
+  const insights = [];
+  const agg = aggregateSubjectStats(ts);
+
+  // weakest subject by negative impact
+  const sortedByDamage = [...SUBJECTS].sort((a,b)=> agg[b.key].negativeImpactPct - agg[a.key].negativeImpactPct);
+  const worst = sortedByDamage[0];
+  if(agg[worst.key].negativeImpactPct >= 8){
+    insights.push({ icon:"⚠️", text: worst.label+" is losing the most marks to negative marking — "+agg[worst.key].marksLost+" marks lost ("+agg[worst.key].negativeImpactPct.toFixed(1)+"% of its max possible score) across all tests logged." });
+  }
+
+  // ideal attempt strategy per subject
+  SUBJECTS.forEach(s=>{
+    const a = agg[s.key];
+    const v = idealAttemptVerdict(a.accuracy);
+    if(v && v.verdict==="attempt-less" && a.attemptRate!==null && a.attemptRate>60){
+      insights.push({ icon:"🎯", text:"In "+s.label+", your accuracy on attempted questions ("+a.accuracy.toFixed(1)+"%) is low enough that guessing is costing you marks on average — being more selective could raise your score." });
+    } else if(v && v.verdict==="attempt-more" && a.attemptRate!==null && a.attemptRate<70){
+      insights.push({ icon:"✅", text:"In "+s.label+", your accuracy ("+a.accuracy.toFixed(1)+"%) is strong enough that attempting more questions would likely raise your score — you're leaving marks on the table by skipping." });
+    }
+  });
+
+  // category comparison
+  const catsWithData = CATEGORIES.filter(c=>testsByCategory(c.key).length>0);
+  if(catsWithData.length>=2){
+    const avgs = catsWithData.map(c=>({ c, avg: categoryAverage(c.key) }));
+    avgs.sort((a,b)=>b.avg-a.avg);
+    insights.push({ icon:"📊", text:"Your average is highest in "+avgs[0].c.label+" ("+avgs[0].avg.toFixed(0)+") and lowest in "+avgs[avgs.length-1].c.label+" ("+avgs[avgs.length-1].avg.toFixed(0)+") — full-syllabus formats tend to be the real predictor of NEET-day performance." });
+  }
+
+  // trend insight
+  const trend = scoreTrend();
+  if(trend.direction==="up") insights.push({ icon:"📈", text:"Your last few tests show an upward trend — keep the current revision routine going." });
+  else if(trend.direction==="down") insights.push({ icon:"📉", text:"Your last few tests show a downward trend. Worth reviewing what changed — fatigue, new syllabus portion, or sleep/schedule shifts are common culprits." });
+
+  // delta vs same-category previous test
+  const latest = ts[ts.length-1];
+  const sameCatTests = testsByCategory(latest.category);
+  if(sameCatTests.length>=2){
+    const prev = sameCatTests[sameCatTests.length-2];
+    const diff = testTotals(latest).score - testTotals(prev).score;
+    if(diff !== 0){
+      insights.push({ icon: diff>0?"🔼":"🔽", text:"Your latest "+catLabel(latest.category)+" score is "+fmtSigned(diff)+" vs your previous "+catLabel(latest.category)+" ("+prev.date+")." });
+    }
+  }
+
+  if(insights.length===0){
+    insights.push({ icon:"👍", text:"No red flags right now — accuracy and attempt rates look balanced across subjects." });
+  }
+
+  el.innerHTML = insights.map(i=>'<li><span class="insight-icon">'+i.icon+'</span><span>'+i.text+'</span></li>').join("");
+}
+/* =========================================================
+   Render: Test log table
+   ========================================================= */
+let logFilterCat = "all";
+
+function renderLogFilter(){
+  const el = document.getElementById("logFilter");
+  const opts = [{key:"all", label:"All"}, ...CATEGORIES.map(c=>({key:c.key, label:c.short}))];
+  el.innerHTML = opts.map(o=>
+    '<button type="button" class="chip '+(logFilterCat===o.key?'active':'')+'" data-log-filter="'+o.key+'">'+o.label+'</button>'
+  ).join("");
+  el.querySelectorAll("[data-log-filter]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{ logFilterCat = btn.dataset.logFilter; renderLogFilter(); renderLogTable(); });
+  });
+}
+
+function renderLogTable(){
+  const table = document.getElementById("logTable");
+  let ts = sortedTests().slice().reverse(); // newest first
+  if(logFilterCat !== "all") ts = ts.filter(t=>t.category===logFilterCat);
+
+  if(ts.length===0){
+    table.innerHTML = "<tbody><tr><td style='padding:20px 0;color:var(--muted);'>No tests in this filter yet.</td></tr></tbody>";
+    return;
+  }
+
+  let html = "<thead><tr><th>Date</th><th>Test</th><th>Category</th><th class='num'>Score</th>"+
+    "<th class='num'>Δ vs prev (same cat)</th><th class='num'>AIATS Rank</th><th></th></tr></thead><tbody>";
+
+  const byCat = {};
+  CATEGORIES.forEach(c=> byCat[c.key] = testsByCategory(c.key));
+
+  ts.forEach(t=>{
+    const tot = testTotals(t);
+    const sameCat = byCat[t.category];
+    const idx = sameCat.findIndex(x=>x.id===t.id);
+    let deltaHtml = "—";
+    if(idx>0){
+      const diff = tot.score - testTotals(sameCat[idx-1]).score;
+      deltaHtml = '<span class="'+(diff>0?'trend-up':diff<0?'trend-down':'trend-flat')+'">'+fmtSigned(diff)+'</span>';
+    }
+    const aiats = t.ranks.aiats && t.ranks.aiats.rank ? "#"+t.ranks.aiats.rank.toLocaleString() : "—";
+    html += "<tr>"+
+      "<td>"+t.date+"</td>"+
+      "<td>"+escapeXml(t.name || "Untitled")+"</td>"+
+      "<td>"+catShort(t.category)+"</td>"+
+      "<td class='num'><b>"+tot.score+"</b> / "+tot.maxScore+"</td>"+
+      "<td class='num'>"+deltaHtml+"</td>"+
+      "<td class='num'>"+aiats+"</td>"+
+      "<td style='white-space:nowrap;'>"+
+        "<button type='button' class='btn small ghost' data-edit-test='"+t.id+"'>Edit</button> "+
+        "<button type='button' class='btn small ghost' data-del-test='"+t.id+"'>Delete</button>"+
+      "</td>"+
+    "</tr>";
+  });
+  html += "</tbody>";
+  table.innerHTML = html;
+
+  table.querySelectorAll("[data-edit-test]").forEach(btn=>{
+    btn.addEventListener("click", ()=> openTestModal(btn.dataset.editTest));
+  });
+  table.querySelectorAll("[data-del-test]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      pushHistory();
+      state.tests = state.tests.filter(t=>t.id !== btn.dataset.delTest);
+      saveState(); renderAll();
+    });
+  });
+}
+
+/* =========================================================
+   Modal: Add / Edit test
+   ========================================================= */
+let editingTestId = null;
+
+function chapterRowHtml(subjKey, i, row, chapterOptionsHtml){
+  row = row || { chapter:"", correct:0, wrong:0 };
+  return '<div class="chrow" data-chrow="'+subjKey+'-'+i+'">'+
+    '<div class="field"><select data-crow-field="chapter">'+
+      '<option value="">Select chapter…</option>'+chapterOptionsHtml+
+    '</select></div>'+
+    '<div class="field"><input type="number" min="0" data-crow-field="correct" value="'+(row.correct||0)+'"></div>'+
+    '<div class="field"><input type="number" min="0" data-crow-field="wrong" value="'+(row.wrong||0)+'"></div>'+
+    '<button type="button" class="rowremove" data-remove-row>×</button>'+
+  '</div>';
+}
+function fillChapterRowSelected(container, row){
+  if(!row) return;
+  const sel = container.querySelector('[data-crow-field="chapter"]');
+  if(sel) sel.value = row.chapter || "";
+}
+
+function questionRowHtml(i, q){
+  q = q || { subject:"physics", chapter:"", result:"correct", errorType:"", confidence:"100", timeSec:"" };
+  const subjOptions = SUBJECTS.map(s=>'<option value="'+s.key+'" '+(q.subject===s.key?'selected':'')+'>'+s.label+'</option>').join("");
+  const chapterOptions = (CHAPTERS[q.subject]||[]).map(c=>'<option value="'+escapeXml(c)+'" '+(q.chapter===c?'selected':'')+'>'+escapeXml(c)+'</option>').join("");
+  const resultOptions = ["correct","wrong","skipped"].map(r=>'<option value="'+r+'" '+(q.result===r?'selected':'')+'>'+r[0].toUpperCase()+r.slice(1)+'</option>').join("");
+  const errorOptions = '<option value="">—</option>'+ERROR_TYPES.map(e=>'<option value="'+escapeXml(e)+'" '+(q.errorType===e?'selected':'')+'>'+escapeXml(e)+'</option>').join("");
+  const confOptions = CONFIDENCE_LEVELS.map(c=>'<option value="'+c.key+'" '+(q.confidence===c.key?'selected':'')+'>'+c.label+'</option>').join("");
+  return '<div class="qrow" data-qrow="'+i+'">'+
+    '<div class="field"><select data-qrow-field="subject">'+subjOptions+'</select></div>'+
+    '<div class="field"><select data-qrow-field="chapter">'+chapterOptions+'</select></div>'+
+    '<div class="field"><select data-qrow-field="result">'+resultOptions+'</select></div>'+
+    '<div class="field"><select data-qrow-field="errorType">'+errorOptions+'</select></div>'+
+    '<div class="field"><select data-qrow-field="confidence">'+confOptions+'</select></div>'+
+    '<div class="field"><input type="number" min="0" data-qrow-field="timeSec" value="'+(q.timeSec??"")+'" placeholder="sec"></div>'+
+    '<button type="button" class="rowremove" data-remove-row>×</button>'+
+  '</div>';
+}
+
+function buildTestFormHtml(test){
+  const catOptions = CATEGORIES.map(c=>'<option value="'+c.key+'" '+(test.category===c.key?'selected':'')+'>'+c.label+'</option>').join("");
+
+  const subjectBlocks = SUBJECTS.map(s=>{
+    const entry = test.subjects[s.key];
+    const chapterOptions = CHAPTERS[s.key].map(c=>'<option value="'+escapeXml(c)+'">'+escapeXml(c)+'</option>').join("");
+    const chapterRows = (entry.chapters||[]).map((row,i)=> chapterRowHtml(s.key, i, row, chapterOptions)).join("");
+    return '<div class="subject-block">'+
+      '<h4>'+s.label+'</h4>'+
+      '<div class="subject-grid">'+
+        '<div class="field"><label>Total Qs</label><input type="number" min="0" data-subj="'+s.key+'" data-field="total" value="'+entry.total+'"></div>'+
+        '<div class="field"><label>Correct</label><input type="number" min="0" data-subj="'+s.key+'" data-field="correct" value="'+entry.correct+'"></div>'+
+        '<div class="field"><label>Wrong</label><input type="number" min="0" data-subj="'+s.key+'" data-field="wrong" value="'+entry.wrong+'"></div>'+
+        '<div class="field"><label>Score</label><input type="text" disabled data-subj-score="'+s.key+'" value="'+subjectStats(entry).score+'"></div>'+
+      '</div>'+
+      '<div class="field" style="margin-top:8px; max-width:220px;"><label>Time spent (minutes, optional)</label><input type="number" min="0" data-subj="'+s.key+'" data-field="timeMin" value="'+(entry.timeMin??"")+'" placeholder="e.g. 42"></div>'+
+      '<details class="collapsible" style="margin-top:10px;"><summary>Chapter breakdown (optional) — powers the heatmap</summary>'+
+        '<div class="chrow" style="border-bottom:none; padding-bottom:2px; opacity:.7; font-size:10px; font-weight:700; text-transform:uppercase;">'+
+          '<span>Chapter</span><span>Correct</span><span>Wrong</span><span></span>'+
+        '</div>'+
+        '<div data-chapter-rows="'+s.key+'">'+chapterRows+'</div>'+
+        '<button type="button" class="btn small ghost addrow-btn" data-add-chapter-row="'+s.key+'">+ Add chapter row</button>'+
+      '</details>'+
+    '</div>';
+  }).join("");
+
+  const questionRows = (test.questions||[]).map((q,i)=> questionRowHtml(i,q)).join("");
+  const questionLogHtml = '<details class="collapsible" style="margin-top:16px;"><summary>Question-level log (optional, advanced) — powers error intelligence &amp; confidence calibration</summary>'+
+    '<div class="qrow" style="border-bottom:none; padding-bottom:2px; opacity:.7; font-size:9.5px; font-weight:700; text-transform:uppercase;">'+
+      '<span>Subject</span><span>Chapter</span><span>Result</span><span>Error type</span><span>Confidence</span><span>Time (s)</span><span></span>'+
+    '</div>'+
+    '<div id="questionRows">'+questionRows+'</div>'+
+    '<button type="button" class="btn small ghost addrow-btn" id="btnAddQuestionRow">+ Add question</button>'+
+  '</details>';
+
+  const rankBlocks = RANK_TYPES.map(rt=>{
+    const entry = test.ranks[rt.key] || { rank:null, outOf:null };
+    return '<div class="field-row">'+
+      '<div class="field"><label>'+rt.label+'</label><input type="number" min="1" data-rank="'+rt.key+'" data-field="rank" value="'+(entry.rank??"")+'" placeholder="e.g. 4521"></div>'+
+      '<div class="field"><label>Out of (total candidates)</label><input type="number" min="1" data-rank="'+rt.key+'" data-field="outOf" value="'+(entry.outOf??"")+'" placeholder="e.g. 120000"></div>'+
+    '</div>';
+  }).join("");
+
+  return ''+
+    '<div class="field-row">'+
+      '<div class="field"><label>Test name</label><input type="text" id="f_name" value="'+escapeXml(test.name)+'" placeholder="e.g. AIATS Test 7"></div>'+
+      '<div class="field"><label>Date</label><input type="date" id="f_date" value="'+test.date+'"></div>'+
+    '</div>'+
+    '<div class="field-row">'+
+      '<div class="field"><label>Test category</label><select id="f_category">'+catOptions+'</select></div>'+
+      '<div class="field"><label>Notes (optional)</label><input type="text" id="f_notes" value="'+escapeXml(test.notes||"")+'" placeholder="chapters covered, remarks..."></div>'+
+    '</div>'+
+    '<h3 style="margin-top:16px;">Subject-wise performance</h3>'+
+    subjectBlocks+
+    questionLogHtml+
+    '<h3 style="margin-top:16px;">Ranks (optional — fill in whichever apply for this test)</h3>'+
+    rankBlocks+
+    '<div class="modal-actions">'+
+      '<button type="button" class="btn ghost" id="f_cancel">Cancel</button>'+
+      '<button type="submit" class="btn primary" id="f_save">Save test</button>'+
+    '</div>';
+}
+
+function openTestModal(testId){
+  editingTestId = testId || null;
+  const test = editingTestId ? JSON.parse(JSON.stringify(state.tests.find(t=>t.id===editingTestId))) : blankTest();
+  document.getElementById("modalTitle").textContent = editingTestId ? "Edit test" : "Log a new test";
+  const form = document.getElementById("testForm");
+  form.innerHTML = buildTestFormHtml(test);
+  document.getElementById("modalOverlay").classList.add("open");
+
+  // live score recalculation on input
+  form.querySelectorAll("[data-subj]").forEach(inp=>{
+    inp.addEventListener("input", ()=>{
+      const key = inp.dataset.subj;
+      const total = Number(form.querySelector('[data-subj="'+key+'"][data-field="total"]').value)||0;
+      const correct = Number(form.querySelector('[data-subj="'+key+'"][data-field="correct"]').value)||0;
+      const wrong = Number(form.querySelector('[data-subj="'+key+'"][data-field="wrong"]').value)||0;
+      const sc = subjectStats({ total, correct, wrong });
+      form.querySelector('[data-subj-score="'+key+'"]').value = sc.score;
+    });
+  });
+
+  // restore selected chapter value on each pre-existing chapter row
+  // (option `selected` can't be embedded per-row since the <option> list is shared)
+  SUBJECTS.forEach(s=>{
+    (test.subjects[s.key].chapters||[]).forEach((row,i)=>{
+      const rowEl = form.querySelector('[data-chrow="'+s.key+'-'+i+'"]');
+      if(rowEl) fillChapterRowSelected(rowEl, row);
+    });
+  });
+
+  // delegated remove-row handler (works for chapter rows and question rows)
+  form.addEventListener("click",(e)=>{
+    if(e.target.matches("[data-remove-row]")){
+      e.target.closest(".chrow, .qrow").remove();
+    }
+  });
+
+  // add chapter row buttons
+  form.querySelectorAll("[data-add-chapter-row]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const subjKey = btn.dataset.addChapterRow;
+      const container = form.querySelector('[data-chapter-rows="'+subjKey+'"]');
+      const chapterOptions = CHAPTERS[subjKey].map(c=>'<option value="'+escapeXml(c)+'">'+escapeXml(c)+'</option>').join("");
+      const i = container.children.length;
+      container.insertAdjacentHTML("beforeend", chapterRowHtml(subjKey, i, null, chapterOptions));
+    });
+  });
+
+  // add question row button
+  const qContainer = document.getElementById("questionRows");
+  document.getElementById("btnAddQuestionRow").addEventListener("click", ()=>{
+    const i = qContainer.children.length;
+    qContainer.insertAdjacentHTML("beforeend", questionRowHtml(i, null));
+    wireQuestionRowSubjectChange(qContainer.lastElementChild);
+  });
+  qContainer.querySelectorAll("[data-qrow]").forEach(wireQuestionRowSubjectChange);
+
+  document.getElementById("f_cancel").addEventListener("click", closeTestModal);
+  // use onsubmit assignment (not addEventListener) so re-opening the modal
+  // overwrites the previous handler instead of stacking duplicate listeners
+  form.onsubmit = (e)=>{
+    e.preventDefault();
+    saveTestFromForm(test);
+  };
+}
+
+function wireQuestionRowSubjectChange(rowEl){
+  const subjSel = rowEl.querySelector('[data-qrow-field="subject"]');
+  const chapSel = rowEl.querySelector('[data-qrow-field="chapter"]');
+  subjSel.addEventListener("change", ()=>{
+    const opts = (CHAPTERS[subjSel.value]||[]).map(c=>'<option value="'+escapeXml(c)+'">'+escapeXml(c)+'</option>').join("");
+    chapSel.innerHTML = opts;
+  });
+}
+
+function closeTestModal(){
+  document.getElementById("modalOverlay").classList.remove("open");
+  editingTestId = null;
+}
+
+function saveTestFromForm(baseTest){
+  pushHistory();
+  const form = document.getElementById("testForm");
+  const test = editingTestId ? state.tests.find(t=>t.id===editingTestId) : blankTest();
+
+  test.name = form.querySelector("#f_name").value.trim();
+  test.date = form.querySelector("#f_date").value || new Date().toISOString().slice(0,10);
+  test.category = form.querySelector("#f_category").value;
+  test.notes = form.querySelector("#f_notes").value.trim();
+
+  SUBJECTS.forEach(s=>{
+    const total = Number(form.querySelector('[data-subj="'+s.key+'"][data-field="total"]').value)||0;
+    const correct = Number(form.querySelector('[data-subj="'+s.key+'"][data-field="correct"]').value)||0;
+    const wrong = Number(form.querySelector('[data-subj="'+s.key+'"][data-field="wrong"]').value)||0;
+    const timeVal = form.querySelector('[data-subj="'+s.key+'"][data-field="timeMin"]').value;
+    const chapters = [];
+    form.querySelectorAll('[data-chapter-rows="'+s.key+'"] .chrow').forEach(rowEl=>{
+      const chapter = rowEl.querySelector('[data-crow-field="chapter"]').value;
+      const correctC = Number(rowEl.querySelector('[data-crow-field="correct"]').value)||0;
+      const wrongC = Number(rowEl.querySelector('[data-crow-field="wrong"]').value)||0;
+      if(chapter) chapters.push({ chapter, correct: correctC, wrong: wrongC });
+    });
+    test.subjects[s.key] = { total, correct, wrong, timeMin: timeVal ? Number(timeVal) : null, chapters };
+  });
+
+  test.questions = [];
+  form.querySelectorAll("#questionRows .qrow").forEach(rowEl=>{
+    const subject = rowEl.querySelector('[data-qrow-field="subject"]').value;
+    const chapter = rowEl.querySelector('[data-qrow-field="chapter"]').value;
+    const result = rowEl.querySelector('[data-qrow-field="result"]').value;
+    const errorType = rowEl.querySelector('[data-qrow-field="errorType"]').value;
+    const confidence = rowEl.querySelector('[data-qrow-field="confidence"]').value;
+    const timeSecVal = rowEl.querySelector('[data-qrow-field="timeSec"]').value;
+    test.questions.push({ subject, chapter, result, errorType, confidence, timeSec: timeSecVal ? Number(timeSecVal) : null });
+  });
+
+  RANK_TYPES.forEach(rt=>{
+    const rankVal = form.querySelector('[data-rank="'+rt.key+'"][data-field="rank"]').value;
+    const outOfVal = form.querySelector('[data-rank="'+rt.key+'"][data-field="outOf"]').value;
+    test.ranks[rt.key] = {
+      rank: rankVal ? Number(rankVal) : null,
+      outOf: outOfVal ? Number(outOfVal) : null
+    };
+  });
+
+  if(!editingTestId){
+    state.tests.push(test);
+  }
+  saveState();
+  closeTestModal();
+  renderAll();
+}
+
+/* =========================================================
+   Export / Import / Reset
+   ========================================================= */
+function exportJson(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type:"application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "neet2027_test_tracker_backup_"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+function importJsonFile(file){
+  const reader = new FileReader();
+  reader.onload = (e)=>{
+    try{
+      const parsed = JSON.parse(e.target.result);
+      if(!parsed || !Array.isArray(parsed.tests)) throw new Error("Invalid file format");
+      pushHistory();
+      state = parsed;
+      if(!state.settings) state.settings = { examsRemaining:null };
+      state.tests = state.tests.map(migrateTest);
+      saveState(); renderAll();
+      alert("Import successful — "+state.tests.length+" tests loaded.");
+    }catch(err){
+      alert("Couldn't import this file: "+err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* =========================================================
+   Theme switcher (shared behavior with progress tracker)
+   ========================================================= */
+function applyTheme(name){
+  document.documentElement.setAttribute("data-theme", name);
+  localStorage.setItem(THEME_KEY, name);
+  document.querySelectorAll(".theme-dot").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.themePick === name);
+  });
+}
+function loadTheme(){
+  const saved = localStorage.getItem(THEME_KEY) || "burgundy";
+  applyTheme(saved);
+}
+
+/* =========================================================
+   Master render + init
+   ========================================================= */
+function renderAll(){
+  renderScorecard();
+  renderPriorities();
+  renderOverview();
+  renderScoreChangeCard();
+  renderExamsRemainingControl();
+  renderCategoryAverages();
+  renderChartToggle();
+  renderScoreChart();
+  renderHeatSubjectTabs();
+  renderHeatGrid();
+  renderErrorCard();
+  renderCalibCard();
+  renderNegmarkScope();
+  renderNegmarkTable();
+  renderNegSimCard();
+  renderTimeCard();
+  renderConsistencyGrid();
+  renderRankSection();
+  renderInsights();
+  renderLogFilter();
+  renderLogTable();
+  updateUndoRedoButtons();
+}
+
+document.querySelectorAll(".theme-dot").forEach(btn=>{
+  btn.addEventListener("click", ()=> applyTheme(btn.dataset.themePick));
+});
+
+document.getElementById("btnAddTest").addEventListener("click", ()=> openTestModal(null));
+document.getElementById("modalOverlay").addEventListener("click", (e)=>{
+  if(e.target.id === "modalOverlay") closeTestModal();
+});
+document.getElementById("btnExportJson").addEventListener("click", exportJson);
+document.getElementById("btnImportJson").addEventListener("click", ()=> document.getElementById("fileImport").click());
+document.getElementById("fileImport").addEventListener("change",(e)=>{
+  if(e.target.files[0]) importJsonFile(e.target.files[0]);
+  e.target.value = "";
+});
+document.getElementById("btnUndo").addEventListener("click", undo);
+document.getElementById("btnRedo").addEventListener("click", redo);
+document.addEventListener("keydown",(e)=>{
+  const mod = e.ctrlKey || e.metaKey;
+  if(!mod) return;
+  if(e.key.toLowerCase()==="z" && !e.shiftKey){ e.preventDefault(); undo(); }
+  else if((e.key.toLowerCase()==="z" && e.shiftKey) || e.key.toLowerCase()==="y"){ e.preventDefault(); redo(); }
+});
+
+loadTheme();
+loadState();
+if(!state.settings) state.settings = { examsRemaining:null };
+renderAll();
+updateUndoRedoButtons();
+
+</script>
+</body>
+</html>
